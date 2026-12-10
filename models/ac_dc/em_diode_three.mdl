@@ -76,6 +76,7 @@ Model {
       BlockType Mux
       Name "Calc theta inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -106,6 +107,7 @@ Model {
       BlockType Mux
       Name "Calc va inputs"
       Position [440, 126, 445, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -136,6 +138,7 @@ Model {
       BlockType Mux
       Name "Calc vb inputs"
       Position [440, 212, 445, 266]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -166,6 +169,7 @@ Model {
       BlockType Mux
       Name "Calc vc inputs"
       Position [440, 298, 445, 352]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -196,6 +200,7 @@ Model {
       BlockType Mux
       Name "Calc hiab inputs"
       Position [440, 384, 445, 438]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -226,6 +231,7 @@ Model {
       BlockType Mux
       Name "Calc loab inputs"
       Position [440, 470, 445, 524]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -256,6 +262,7 @@ Model {
       BlockType Mux
       Name "Calc high inputs"
       Position [440, 556, 445, 610]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -286,6 +293,7 @@ Model {
       BlockType Mux
       Name "Calc low inputs"
       Position [440, 642, 445, 696]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -316,6 +324,7 @@ Model {
       BlockType Mux
       Name "Calc vout inputs"
       Position [440, 728, 445, 782]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -346,6 +355,7 @@ Model {
       BlockType Mux
       Name "Calc current inputs"
       Position [440, 814, 445, 868]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -376,6 +386,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {

@@ -167,6 +167,7 @@ Model {
       BlockType Mux
       Name "Calc kflux inputs"
       Position [440, 96, 445, 150]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -197,6 +198,7 @@ Model {
       BlockType Mux
       Name "Calc emf inputs"
       Position [440, 182, 445, 236]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -227,6 +229,7 @@ Model {
       BlockType Mux
       Name "Calc torque inputs"
       Position [440, 268, 445, 322]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -293,6 +296,7 @@ Model {
       BlockType Mux
       Name "Rate ia inputs"
       Position [905, 40, 910, 184]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -347,6 +351,7 @@ Model {
       BlockType Mux
       Name "Rate speed inputs"
       Position [905, 216, 910, 360]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -395,6 +400,7 @@ Model {
       BlockType Mux
       Name "Rate field inputs"
       Position [905, 392, 910, 506]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -443,6 +449,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

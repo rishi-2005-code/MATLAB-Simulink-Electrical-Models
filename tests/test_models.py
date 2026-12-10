@@ -12,6 +12,8 @@ def read_diagram(text):
     for record in re.findall(r"^    Block \{\n(.*?)^    \}",text,re.M|re.S):
         fields=dict(re.findall(r'^      (\w+) (.+)$',record,re.M))
         fields={k:v.strip('"') for k,v in fields.items()}
+        if fields["BlockType"] == "Mux":
+            assert fields["Ports"] == f'[{fields["Inputs"]}, 1]', fields["Name"]
         blocks[fields["Name"]]=fields
     wires={}
     for line in re.findall(r"^    Line \{\n(.*?)^    \}",text,re.M|re.S):

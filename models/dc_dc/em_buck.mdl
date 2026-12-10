@@ -136,6 +136,7 @@ Model {
       BlockType Mux
       Name "Calc duty inputs"
       Position [440, 40, 445, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -184,6 +185,7 @@ Model {
       BlockType Mux
       Name "Calc load_current inputs"
       Position [440, 242, 445, 296]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -244,6 +246,7 @@ Model {
       BlockType Mux
       Name "Rate iL inputs"
       Position [905, 40, 910, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -286,6 +289,7 @@ Model {
       BlockType Mux
       Name "Rate vo inputs"
       Position [905, 186, 910, 270]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -334,6 +338,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

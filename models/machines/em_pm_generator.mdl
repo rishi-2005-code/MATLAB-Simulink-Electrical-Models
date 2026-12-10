@@ -167,6 +167,7 @@ Model {
       BlockType Mux
       Name "Calc vd inputs"
       Position [440, 96, 445, 150]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -197,6 +198,7 @@ Model {
       BlockType Mux
       Name "Calc vq inputs"
       Position [440, 182, 445, 236]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -233,6 +235,7 @@ Model {
       BlockType Mux
       Name "Calc shaft inputs"
       Position [440, 268, 445, 352]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -263,6 +266,7 @@ Model {
       BlockType Mux
       Name "Calc we inputs"
       Position [440, 384, 445, 438]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -317,6 +321,7 @@ Model {
       BlockType Mux
       Name "Calc ed inputs"
       Position [440, 470, 445, 644]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -377,6 +382,7 @@ Model {
       BlockType Mux
       Name "Calc eq inputs"
       Position [440, 676, 445, 880]
+      Ports [7, 1]
       Inputs "7"
     }
     Block {
@@ -431,6 +437,7 @@ Model {
       BlockType Mux
       Name "Calc torque inputs"
       Position [440, 912, 445, 1086]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -491,6 +498,7 @@ Model {
       BlockType Mux
       Name "Calc power_out inputs"
       Position [440, 1174, 445, 1288]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -521,6 +529,7 @@ Model {
       BlockType Mux
       Name "Rate idq inputs"
       Position [905, 40, 910, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -557,6 +566,7 @@ Model {
       BlockType Mux
       Name "Rate iqq inputs"
       Position [905, 126, 910, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -611,6 +621,7 @@ Model {
       BlockType Mux
       Name "Rate speed inputs"
       Position [905, 212, 910, 356]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -665,6 +676,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 184]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {

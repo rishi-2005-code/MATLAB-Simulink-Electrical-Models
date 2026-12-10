@@ -196,6 +196,7 @@ Model {
       BlockType Mux
       Name "Calc psi inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -262,6 +263,7 @@ Model {
       BlockType Mux
       Name "Calc shaft inputs"
       Position [440, 238, 445, 292]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -292,6 +294,7 @@ Model {
       BlockType Mux
       Name "Calc we inputs"
       Position [440, 324, 445, 378]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -346,6 +349,7 @@ Model {
       BlockType Mux
       Name "Calc ed inputs"
       Position [440, 410, 445, 584]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -406,6 +410,7 @@ Model {
       BlockType Mux
       Name "Calc eq inputs"
       Position [440, 616, 445, 820]
+      Ports [7, 1]
       Inputs "7"
     }
     Block {
@@ -460,6 +465,7 @@ Model {
       BlockType Mux
       Name "Calc torque inputs"
       Position [440, 852, 445, 1026]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -514,6 +520,7 @@ Model {
       BlockType Mux
       Name "Calc ef inputs"
       Position [440, 1114, 445, 1198]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -550,6 +557,7 @@ Model {
       BlockType Mux
       Name "Calc det inputs"
       Position [440, 1230, 445, 1314]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -598,6 +606,7 @@ Model {
       BlockType Mux
       Name "Rate idq inputs"
       Position [905, 40, 910, 184]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -634,6 +643,7 @@ Model {
       BlockType Mux
       Name "Rate iqq inputs"
       Position [905, 216, 910, 270]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -688,6 +698,7 @@ Model {
       BlockType Mux
       Name "Rate speed inputs"
       Position [905, 302, 910, 446]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -742,6 +753,7 @@ Model {
       BlockType Mux
       Name "Rate field inputs"
       Position [905, 478, 910, 622]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -790,6 +802,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

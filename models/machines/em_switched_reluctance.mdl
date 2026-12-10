@@ -113,6 +113,7 @@ Model {
       BlockType Mux
       Name "Calc anga inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -149,6 +150,7 @@ Model {
       BlockType Mux
       Name "Calc La inputs"
       Position [440, 126, 445, 210]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -185,6 +187,7 @@ Model {
       BlockType Mux
       Name "Calc slopea inputs"
       Position [440, 242, 445, 326]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -215,6 +218,7 @@ Model {
       BlockType Mux
       Name "Calc angb inputs"
       Position [440, 358, 445, 412]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -251,6 +255,7 @@ Model {
       BlockType Mux
       Name "Calc Lb inputs"
       Position [440, 444, 445, 528]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -287,6 +292,7 @@ Model {
       BlockType Mux
       Name "Calc slopeb inputs"
       Position [440, 560, 445, 644]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -317,6 +323,7 @@ Model {
       BlockType Mux
       Name "Calc angc inputs"
       Position [440, 676, 445, 730]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -353,6 +360,7 @@ Model {
       BlockType Mux
       Name "Calc Lc inputs"
       Position [440, 762, 445, 846]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -389,6 +397,7 @@ Model {
       BlockType Mux
       Name "Calc slopec inputs"
       Position [440, 878, 445, 962]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -443,6 +452,7 @@ Model {
       BlockType Mux
       Name "Calc torque inputs"
       Position [440, 994, 445, 1168]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -515,6 +525,7 @@ Model {
       BlockType Mux
       Name "Rate ia inputs"
       Position [905, 40, 910, 214]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -575,6 +586,7 @@ Model {
       BlockType Mux
       Name "Rate ib inputs"
       Position [905, 246, 910, 420]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -635,6 +647,7 @@ Model {
       BlockType Mux
       Name "Rate ic inputs"
       Position [905, 452, 910, 626]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -707,6 +720,7 @@ Model {
       BlockType Mux
       Name "Rate speed inputs"
       Position [905, 714, 910, 828]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -761,6 +775,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 184]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {

@@ -112,6 +112,7 @@ Model {
       BlockType Mux
       Name "Calc theta inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -142,6 +143,7 @@ Model {
       BlockType Mux
       Name "Calc frac inputs"
       Position [440, 126, 445, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -172,6 +174,7 @@ Model {
       BlockType Mux
       Name "Calc refa inputs"
       Position [440, 212, 445, 266]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -202,6 +205,7 @@ Model {
       BlockType Mux
       Name "Calc polea inputs"
       Position [440, 298, 445, 352]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -232,6 +236,7 @@ Model {
       BlockType Mux
       Name "Calc refb inputs"
       Position [440, 384, 445, 438]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -262,6 +267,7 @@ Model {
       BlockType Mux
       Name "Calc poleb inputs"
       Position [440, 470, 445, 524]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -292,6 +298,7 @@ Model {
       BlockType Mux
       Name "Calc refc inputs"
       Position [440, 556, 445, 610]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -322,6 +329,7 @@ Model {
       BlockType Mux
       Name "Calc polec inputs"
       Position [440, 642, 445, 696]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -358,6 +366,7 @@ Model {
       BlockType Mux
       Name "Calc neutral inputs"
       Position [440, 728, 445, 812]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -388,6 +397,7 @@ Model {
       BlockType Mux
       Name "Calc vout inputs"
       Position [440, 844, 445, 898]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -418,6 +428,7 @@ Model {
       BlockType Mux
       Name "Calc vab inputs"
       Position [440, 930, 445, 984]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -448,6 +459,7 @@ Model {
       BlockType Mux
       Name "Calc ic inputs"
       Position [440, 1016, 445, 1070]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -490,6 +502,7 @@ Model {
       BlockType Mux
       Name "Rate ia inputs"
       Position [905, 40, 910, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -544,6 +557,7 @@ Model {
       BlockType Mux
       Name "Rate ib inputs"
       Position [905, 186, 910, 330]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -598,6 +612,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 184]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {

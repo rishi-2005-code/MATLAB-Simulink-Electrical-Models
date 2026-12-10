@@ -112,6 +112,7 @@ Model {
       BlockType Mux
       Name "Calc theta inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -142,6 +143,7 @@ Model {
       BlockType Mux
       Name "Calc frac inputs"
       Position [440, 126, 445, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -190,6 +192,7 @@ Model {
       BlockType Mux
       Name "Calc refa inputs"
       Position [440, 268, 445, 322]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -226,6 +229,7 @@ Model {
       BlockType Mux
       Name "Calc polea inputs"
       Position [440, 354, 445, 438]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -286,6 +290,7 @@ Model {
       BlockType Mux
       Name "Rate ia inputs"
       Position [905, 40, 910, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -322,6 +327,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {

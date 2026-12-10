@@ -173,6 +173,7 @@ Model {
       BlockType Mux
       Name "Calc iref inputs"
       Position [440, 96, 445, 240]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -239,6 +240,7 @@ Model {
       BlockType Mux
       Name "Calc vd inputs"
       Position [440, 272, 445, 506]
+      Ports [8, 1]
       Inputs "8"
     }
     Block {
@@ -293,6 +295,7 @@ Model {
       BlockType Mux
       Name "Calc vq inputs"
       Position [440, 538, 445, 712]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -335,6 +338,7 @@ Model {
       BlockType Mux
       Name "Calc ac_power inputs"
       Position [440, 744, 445, 858]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -395,6 +399,7 @@ Model {
       BlockType Mux
       Name "Rate idq inputs"
       Position [905, 40, 910, 244]
+      Ports [7, 1]
       Inputs "7"
     }
     Block {
@@ -455,6 +460,7 @@ Model {
       BlockType Mux
       Name "Rate iqq inputs"
       Position [905, 276, 910, 450]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -503,6 +509,7 @@ Model {
       BlockType Mux
       Name "Rate vbus inputs"
       Position [905, 482, 910, 596]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -551,6 +558,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

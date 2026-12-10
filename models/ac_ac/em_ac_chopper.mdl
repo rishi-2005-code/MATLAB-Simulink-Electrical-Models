@@ -100,6 +100,7 @@ Model {
       BlockType Mux
       Name "Calc theta inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -130,6 +131,7 @@ Model {
       BlockType Mux
       Name "Calc vin inputs"
       Position [440, 126, 445, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -166,6 +168,7 @@ Model {
       BlockType Mux
       Name "Calc gate inputs"
       Position [440, 212, 445, 296]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -196,6 +199,7 @@ Model {
       BlockType Mux
       Name "Calc vout inputs"
       Position [440, 328, 445, 382]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -226,6 +230,7 @@ Model {
       BlockType Mux
       Name "Calc current inputs"
       Position [440, 414, 445, 468]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -262,6 +267,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 124]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {

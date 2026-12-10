@@ -136,6 +136,7 @@ Model {
       BlockType Mux
       Name "Calc phase inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -184,6 +185,7 @@ Model {
       BlockType Mux
       Name "Calc transfer inputs"
       Position [440, 126, 445, 270]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -214,6 +216,7 @@ Model {
       BlockType Mux
       Name "Calc power inputs"
       Position [440, 302, 445, 356]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -250,6 +253,7 @@ Model {
       BlockType Mux
       Name "Calc battery inputs"
       Position [440, 388, 445, 472]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -286,6 +290,7 @@ Model {
       BlockType Mux
       Name "Rate vo inputs"
       Position [905, 40, 910, 124]
+      Ports [3, 1]
       Inputs "3"
     }
     Block {
@@ -334,6 +339,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

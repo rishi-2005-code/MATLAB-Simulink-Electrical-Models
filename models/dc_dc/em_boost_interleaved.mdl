@@ -112,6 +112,7 @@ Model {
       BlockType Mux
       Name "Calc tick inputs"
       Position [440, 40, 445, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -142,6 +143,7 @@ Model {
       BlockType Mux
       Name "Calc ga inputs"
       Position [440, 126, 445, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -172,6 +174,7 @@ Model {
       BlockType Mux
       Name "Calc gb inputs"
       Position [440, 212, 445, 266]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -202,6 +205,7 @@ Model {
       BlockType Mux
       Name "Calc input_current inputs"
       Position [440, 298, 445, 352]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -244,6 +248,7 @@ Model {
       BlockType Mux
       Name "Rate ia inputs"
       Position [905, 40, 910, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -292,6 +297,7 @@ Model {
       BlockType Mux
       Name "Rate ib inputs"
       Position [905, 186, 910, 300]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {
@@ -358,6 +364,7 @@ Model {
       BlockType Mux
       Name "Rate vo inputs"
       Position [905, 332, 910, 536]
+      Ports [7, 1]
       Inputs "7"
     }
     Block {
@@ -406,6 +413,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

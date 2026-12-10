@@ -214,6 +214,7 @@ Model {
       BlockType Mux
       Name "Calc shaft inputs"
       Position [440, 208, 445, 262]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -244,6 +245,7 @@ Model {
       BlockType Mux
       Name "Calc we inputs"
       Position [440, 294, 445, 348]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -298,6 +300,7 @@ Model {
       BlockType Mux
       Name "Calc ed inputs"
       Position [440, 380, 445, 554]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -358,6 +361,7 @@ Model {
       BlockType Mux
       Name "Calc eq inputs"
       Position [440, 586, 445, 790]
+      Ports [7, 1]
       Inputs "7"
     }
     Block {
@@ -412,6 +416,7 @@ Model {
       BlockType Mux
       Name "Calc torque inputs"
       Position [440, 822, 445, 996]
+      Ports [6, 1]
       Inputs "6"
     }
     Block {
@@ -460,6 +465,7 @@ Model {
       BlockType Mux
       Name "Rate idq inputs"
       Position [905, 40, 910, 94]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -496,6 +502,7 @@ Model {
       BlockType Mux
       Name "Rate iqq inputs"
       Position [905, 126, 910, 180]
+      Ports [2, 1]
       Inputs "2"
     }
     Block {
@@ -550,6 +557,7 @@ Model {
       BlockType Mux
       Name "Rate speed inputs"
       Position [905, 212, 910, 356]
+      Ports [5, 1]
       Inputs "5"
     }
     Block {
@@ -598,6 +606,7 @@ Model {
       BlockType Mux
       Name "Measurements inputs"
       Position [1470, 40, 1475, 154]
+      Ports [4, 1]
       Inputs "4"
     }
     Block {

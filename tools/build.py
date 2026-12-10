@@ -68,6 +68,9 @@ class Diagram:
         for kind,block,pos,props in self.blocks:
             text.extend(["    Block {",f"      BlockType {kind}",f'      Name "{block}"',
                          f"      Position {pos}"])
+            if kind == "Mux":
+                # The MDL loader allocates dynamic ports before restoring signal lines.
+                text.append(f'      Ports [{props["Inputs"]}, 1]')
             for key,value in props.items():
                 text.append(f'      {key} "{value}"')
             text.append("    }")
