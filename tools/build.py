@@ -141,7 +141,7 @@ def matlab(m):
 def build():
     index=[]
     rows=["# Model catalog","","All quantities use SI units unless an output name indicates rpm or degrees.","",
-          "| Model | Family | Outputs in scope order | Experiment |","| --- | --- | --- | --- |"]
+          "| Model (MDL) | SLX | Family | Outputs in scope order | Experiment |","| --- | --- | --- | --- | --- |"]
     for m in machines.models()+converters.models():
         known={"t",*m.params,*m.states}
         assert set(m.rates)==set(m.states),m.key
@@ -159,7 +159,7 @@ def build():
                    parameters=m.params,states=list(m.states),initial=list(m.states.values()),
                    outputs=m.outputs,stop=m.stop,step=m.step,assumptions=m.note)
         index.append(entry)
-        rows.append(f"| [{m.title}]({model_path}) | {m.group} | {', '.join(m.outputs)} | {m.note} |")
+        rows.append(f"| [{m.title}]({model_path}) | [SLX](slx/{m.group}/em_{m.key}.slx) | {m.group} | {', '.join(m.outputs)} | {m.note} |")
     (ROOT/"catalog.json").write_text(json.dumps(index,indent=2)+"\n")
     (ROOT/"CATALOG.md").write_text("\n".join(rows)+"\n")
 

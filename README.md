@@ -47,13 +47,13 @@ In each diagram, edit the named **Constant** blocks to change parameters and the
 
 ## Formats and validation
 
-The native diagrams are checked in as text-format `.mdl` models. Each diagram uses Constant, Clock, Fcn, Mux, Goto/From, Integrator and output blocks as applicable. The block names identify the intermediate quantities and equations. To write `.slx` versions into a new directory with MATLAB and Simulink installed, run:
+Open the [native SLX models](slx) directly in Simulink, or use the [model catalog](CATALOG.md) to choose a specific experiment. Both SLX and text-format MDL diagrams are checked in. Each diagram uses Constant, Clock, Fcn, Mux, Goto/From, Integrator and output blocks as applicable. The block names identify the intermediate quantities and equations. To write `.slx` versions into a new directory with MATLAB and Simulink installed, run:
 
 ```matlab
 paths = export_slx(fullfile(pwd,'slx_export'));
 ```
 
-The GitHub Actions workflow is configured to export the models, simulate each MDL and SLX, compare their trajectories and attach the SLX files to the successful run. To repeat this locally, start with a fresh `slx_export` location and run `addpath('tests'); validate_simulink`. The separate Python check integrates every default experiment and verifies the diagram connections, nominal converter gains, rectified means, generator sign, motor slip and current conservation.
+The GitHub Actions workflow is configured to export the models, simulate each MDL and SLX, compare their trajectories with the checked-in SLX copies and attach the fresh exports to the successful run. To repeat this locally, start with a fresh `slx_export` location and run `addpath('tests'); validate_simulink`. The separate Python check integrates every default experiment and verifies the diagram connections, nominal converter gains, rectified means, generator sign, motor slip and current conservation.
 
 ```bash
 python -m pip install numpy

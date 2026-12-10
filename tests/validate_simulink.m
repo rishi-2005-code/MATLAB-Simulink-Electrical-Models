@@ -8,7 +8,9 @@ catalog = model_catalog();
 for k = 1:height(catalog)
     cfg = model_catalog(catalog.ID(k));
     name = ['em_' cfg.id];
-    for file = [string(fullfile(root,cfg.model)),paths(k)]
+    published = string(fullfile(root,'slx',cfg.family,[name '.slx']));
+    assert(isfile(published),'Missing published SLX for %s.',cfg.id);
+    for file = [string(fullfile(root,cfg.model)),paths(k),published]
         load_system(char(file));
         cleanup = onCleanup(@() close_system(name,0));
         simOut = sim(name,'ReturnWorkspaceOutputs','on','SaveFormat','Array', ...
