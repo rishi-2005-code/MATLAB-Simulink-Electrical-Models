@@ -1,0 +1,6 @@
+__pycache__/
+*.asv
+*.autosave
+*.slxc
+slprj/
+slx_export/

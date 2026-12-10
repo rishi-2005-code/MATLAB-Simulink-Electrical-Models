@@ -1,0 +1,772 @@
+Model {
+  Name "em_dc_shunt"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "0.0002"
+  StopTime "0.8"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_dc_shunt"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Constant
+      Name "V"
+      Position [30, 40, 130, 64]
+      Value "48"
+    }
+    Block {
+      BlockType Goto
+      Name "Write V"
+      Position [160, 40, 260, 64]
+      GotoTag "V"
+    }
+    Block {
+      BlockType Constant
+      Name "Ra"
+      Position [30, 92, 130, 116]
+      Value "1.6"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Ra"
+      Position [160, 92, 260, 116]
+      GotoTag "Ra"
+    }
+    Block {
+      BlockType Constant
+      Name "La"
+      Position [30, 144, 130, 168]
+      Value "0.028"
+    }
+    Block {
+      BlockType Goto
+      Name "Write La"
+      Position [160, 144, 260, 168]
+      GotoTag "La"
+    }
+    Block {
+      BlockType Constant
+      Name "J"
+      Position [30, 196, 130, 220]
+      Value "0.012"
+    }
+    Block {
+      BlockType Goto
+      Name "Write J"
+      Position [160, 196, 260, 220]
+      GotoTag "J"
+    }
+    Block {
+      BlockType Constant
+      Name "B"
+      Position [30, 248, 130, 272]
+      Value "0.004"
+    }
+    Block {
+      BlockType Goto
+      Name "Write B"
+      Position [160, 248, 260, 272]
+      GotoTag "B"
+    }
+    Block {
+      BlockType Constant
+      Name "fan"
+      Position [30, 300, 130, 324]
+      Value "8e-05"
+    }
+    Block {
+      BlockType Goto
+      Name "Write fan"
+      Position [160, 300, 260, 324]
+      GotoTag "fan"
+    }
+    Block {
+      BlockType Constant
+      Name "Rf"
+      Position [30, 352, 130, 376]
+      Value "48"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Rf"
+      Position [160, 352, 260, 376]
+      GotoTag "Rf"
+    }
+    Block {
+      BlockType Constant
+      Name "Lf"
+      Position [30, 404, 130, 428]
+      Value "2.5"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Lf"
+      Position [160, 404, 260, 428]
+      GotoTag "Lf"
+    }
+    Block {
+      BlockType Constant
+      Name "Kf"
+      Position [30, 456, 130, 480]
+      Value "0.42"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Kf"
+      Position [160, 456, 260, 480]
+      GotoTag "Kf"
+    }
+    Block {
+      BlockType From
+      Name "Calc supply read V"
+      Position [310, 40, 410, 64]
+      GotoTag "V"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc supply"
+      Position [471, 43, 585, 67]
+      Expr "u(1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write supply"
+      Position [620, 43, 720, 67]
+      GotoTag "supply"
+    }
+    Block {
+      BlockType From
+      Name "Calc kflux read Kf"
+      Position [310, 96, 410, 120]
+      GotoTag "Kf"
+    }
+    Block {
+      BlockType From
+      Name "Calc kflux read field"
+      Position [310, 126, 410, 150]
+      GotoTag "field"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc kflux inputs"
+      Position [440, 96, 445, 150]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc kflux"
+      Position [471, 114, 585, 138]
+      Expr "u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write kflux"
+      Position [620, 114, 720, 138]
+      GotoTag "kflux"
+    }
+    Block {
+      BlockType From
+      Name "Calc emf read kflux"
+      Position [310, 182, 410, 206]
+      GotoTag "kflux"
+    }
+    Block {
+      BlockType From
+      Name "Calc emf read speed"
+      Position [310, 212, 410, 236]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc emf inputs"
+      Position [440, 182, 445, 236]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc emf"
+      Position [471, 200, 585, 224]
+      Expr "u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write emf"
+      Position [620, 200, 720, 224]
+      GotoTag "emf"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read kflux"
+      Position [310, 268, 410, 292]
+      GotoTag "kflux"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read ia"
+      Position [310, 298, 410, 322]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc torque inputs"
+      Position [440, 268, 445, 322]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc torque"
+      Position [471, 286, 585, 310]
+      Expr "u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write torque"
+      Position [620, 286, 720, 310]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Calc rpm read speed"
+      Position [310, 354, 410, 378]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc rpm"
+      Position [471, 357, 585, 381]
+      Expr "u(1)*30/3.141592653589793"
+    }
+    Block {
+      BlockType Goto
+      Name "Write rpm"
+      Position [620, 357, 720, 381]
+      GotoTag "rpm"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read supply"
+      Position [775, 40, 875, 64]
+      GotoTag "supply"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read Ra"
+      Position [775, 70, 875, 94]
+      GotoTag "Ra"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read ia"
+      Position [775, 100, 875, 124]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read emf"
+      Position [775, 130, 875, 154]
+      GotoTag "emf"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read La"
+      Position [775, 160, 875, 184]
+      GotoTag "La"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ia inputs"
+      Position [905, 40, 910, 184]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ia"
+      Position [936, 103, 1050, 127]
+      Expr "(u(1)-u(2)*u(3)-u(4))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ia"
+      Position [1065, 103, 1130, 131]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ia"
+      Position [1160, 103, 1260, 127]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read torque"
+      Position [775, 216, 875, 240]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read B"
+      Position [775, 246, 875, 270]
+      GotoTag "B"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read speed"
+      Position [775, 276, 875, 300]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read fan"
+      Position [775, 306, 875, 330]
+      GotoTag "fan"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read J"
+      Position [775, 336, 875, 360]
+      GotoTag "J"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate speed inputs"
+      Position [905, 216, 910, 360]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate speed"
+      Position [936, 279, 1050, 303]
+      Expr "(u(1)-u(2)*u(3)-u(4)*u(3)*abs(u(3)))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate speed"
+      Position [1065, 279, 1130, 307]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write speed"
+      Position [1160, 279, 1260, 303]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate field read supply"
+      Position [775, 392, 875, 416]
+      GotoTag "supply"
+    }
+    Block {
+      BlockType From
+      Name "Rate field read Rf"
+      Position [775, 422, 875, 446]
+      GotoTag "Rf"
+    }
+    Block {
+      BlockType From
+      Name "Rate field read field"
+      Position [775, 452, 875, 476]
+      GotoTag "field"
+    }
+    Block {
+      BlockType From
+      Name "Rate field read Lf"
+      Position [775, 482, 875, 506]
+      GotoTag "Lf"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate field inputs"
+      Position [905, 392, 910, 506]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate field"
+      Position [936, 440, 1050, 464]
+      Expr "(u(1)-u(2)*u(3))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate field"
+      Position [1065, 440, 1130, 468]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write field"
+      Position [1160, 440, 1260, 464]
+      GotoTag "field"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read rpm"
+      Position [1340, 40, 1440, 64]
+      GotoTag "rpm"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read torque"
+      Position [1340, 70, 1440, 94]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ia"
+      Position [1340, 100, 1440, 124]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read emf"
+      Position [1340, 130, 1440, 154]
+      GotoTag "emf"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "V"
+      SrcPort 1
+      DstBlock "Write V"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Ra"
+      SrcPort 1
+      DstBlock "Write Ra"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "La"
+      SrcPort 1
+      DstBlock "Write La"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "J"
+      SrcPort 1
+      DstBlock "Write J"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "B"
+      SrcPort 1
+      DstBlock "Write B"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "fan"
+      SrcPort 1
+      DstBlock "Write fan"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rf"
+      SrcPort 1
+      DstBlock "Write Rf"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Lf"
+      SrcPort 1
+      DstBlock "Write Lf"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Kf"
+      SrcPort 1
+      DstBlock "Write Kf"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc supply read V"
+      SrcPort 1
+      DstBlock "Calc supply"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc supply"
+      SrcPort 1
+      DstBlock "Write supply"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc kflux read Kf"
+      SrcPort 1
+      DstBlock "Calc kflux inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc kflux read field"
+      SrcPort 1
+      DstBlock "Calc kflux inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc kflux inputs"
+      SrcPort 1
+      DstBlock "Calc kflux"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc kflux"
+      SrcPort 1
+      DstBlock "Write kflux"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc emf read kflux"
+      SrcPort 1
+      DstBlock "Calc emf inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc emf read speed"
+      SrcPort 1
+      DstBlock "Calc emf inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc emf inputs"
+      SrcPort 1
+      DstBlock "Calc emf"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc emf"
+      SrcPort 1
+      DstBlock "Write emf"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque read kflux"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque read ia"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc torque inputs"
+      SrcPort 1
+      DstBlock "Calc torque"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque"
+      SrcPort 1
+      DstBlock "Write torque"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc rpm read speed"
+      SrcPort 1
+      DstBlock "Calc rpm"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc rpm"
+      SrcPort 1
+      DstBlock "Write rpm"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read supply"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read Ra"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ia read ia"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ia read emf"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ia read La"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate ia inputs"
+      SrcPort 1
+      DstBlock "Rate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia"
+      SrcPort 1
+      DstBlock "Integrate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ia"
+      SrcPort 1
+      DstBlock "Write ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed read torque"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed read B"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate speed read speed"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate speed read fan"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate speed read J"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate speed inputs"
+      SrcPort 1
+      DstBlock "Rate speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed"
+      SrcPort 1
+      DstBlock "Integrate speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate speed"
+      SrcPort 1
+      DstBlock "Write speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate field read supply"
+      SrcPort 1
+      DstBlock "Rate field inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate field read Rf"
+      SrcPort 1
+      DstBlock "Rate field inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate field read field"
+      SrcPort 1
+      DstBlock "Rate field inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate field read Lf"
+      SrcPort 1
+      DstBlock "Rate field inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate field inputs"
+      SrcPort 1
+      DstBlock "Rate field"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate field"
+      SrcPort 1
+      DstBlock "Integrate field"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate field"
+      SrcPort 1
+      DstBlock "Write field"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read rpm"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read torque"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read ia"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read emf"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

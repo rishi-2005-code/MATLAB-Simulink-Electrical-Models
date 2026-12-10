@@ -1,0 +1,1083 @@
+Model {
+  Name "em_vsi_six"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "2.5e-06"
+  StopTime "0.06"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_vsi_six"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Clock
+      Name "Simulation time"
+      Position [30, 40, 130, 64]
+    }
+    Block {
+      BlockType Goto
+      Name "Write t"
+      Position [160, 40, 260, 64]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Constant
+      Name "Vdc"
+      Position [30, 92, 130, 116]
+      Value "100"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vdc"
+      Position [160, 92, 260, 116]
+      GotoTag "Vdc"
+    }
+    Block {
+      BlockType Constant
+      Name "Hz"
+      Position [30, 144, 130, 168]
+      Value "50"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Hz"
+      Position [160, 144, 260, 168]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType Constant
+      Name "fsw"
+      Position [30, 196, 130, 220]
+      Value "2000"
+    }
+    Block {
+      BlockType Goto
+      Name "Write fsw"
+      Position [160, 196, 260, 220]
+      GotoTag "fsw"
+    }
+    Block {
+      BlockType Constant
+      Name "m"
+      Position [30, 248, 130, 272]
+      Value "0.8"
+    }
+    Block {
+      BlockType Goto
+      Name "Write m"
+      Position [160, 248, 260, 272]
+      GotoTag "m"
+    }
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 300, 130, 324]
+      Value "8"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 300, 260, 324]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "L"
+      Position [30, 352, 130, 376]
+      Value "0.012"
+    }
+    Block {
+      BlockType Goto
+      Name "Write L"
+      Position [160, 352, 260, 376]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Calc theta read Hz"
+      Position [310, 40, 410, 64]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType From
+      Name "Calc theta read t"
+      Position [310, 70, 410, 94]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc theta inputs"
+      Position [440, 40, 445, 94]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc theta"
+      Position [471, 58, 585, 82]
+      Expr "2*3.141592653589793*u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write theta"
+      Position [620, 58, 720, 82]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType From
+      Name "Calc frac read fsw"
+      Position [310, 126, 410, 150]
+      GotoTag "fsw"
+    }
+    Block {
+      BlockType From
+      Name "Calc frac read t"
+      Position [310, 156, 410, 180]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc frac inputs"
+      Position [440, 126, 445, 180]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc frac"
+      Position [471, 144, 585, 168]
+      Expr "u(1)*u(2)-floor(u(1)*u(2))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write frac"
+      Position [620, 144, 720, 168]
+      GotoTag "frac"
+    }
+    Block {
+      BlockType From
+      Name "Calc refa read m"
+      Position [310, 212, 410, 236]
+      GotoTag "m"
+    }
+    Block {
+      BlockType From
+      Name "Calc refa read theta"
+      Position [310, 242, 410, 266]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc refa inputs"
+      Position [440, 212, 445, 266]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc refa"
+      Position [471, 230, 585, 254]
+      Expr "u(1)*sin(u(2)+0)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write refa"
+      Position [620, 230, 720, 254]
+      GotoTag "refa"
+    }
+    Block {
+      BlockType From
+      Name "Calc polea read Vdc"
+      Position [310, 298, 410, 322]
+      GotoTag "Vdc"
+    }
+    Block {
+      BlockType From
+      Name "Calc polea read refa"
+      Position [310, 328, 410, 352]
+      GotoTag "refa"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc polea inputs"
+      Position [440, 298, 445, 352]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc polea"
+      Position [471, 316, 585, 340]
+      Expr "0.5*u(1)*(2*(u(2)>=0)-1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write polea"
+      Position [620, 316, 720, 340]
+      GotoTag "polea"
+    }
+    Block {
+      BlockType From
+      Name "Calc refb read m"
+      Position [310, 384, 410, 408]
+      GotoTag "m"
+    }
+    Block {
+      BlockType From
+      Name "Calc refb read theta"
+      Position [310, 414, 410, 438]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc refb inputs"
+      Position [440, 384, 445, 438]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc refb"
+      Position [471, 402, 585, 426]
+      Expr "u(1)*sin(u(2)+-2*3.141592653589793/3)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write refb"
+      Position [620, 402, 720, 426]
+      GotoTag "refb"
+    }
+    Block {
+      BlockType From
+      Name "Calc poleb read Vdc"
+      Position [310, 470, 410, 494]
+      GotoTag "Vdc"
+    }
+    Block {
+      BlockType From
+      Name "Calc poleb read refb"
+      Position [310, 500, 410, 524]
+      GotoTag "refb"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc poleb inputs"
+      Position [440, 470, 445, 524]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc poleb"
+      Position [471, 488, 585, 512]
+      Expr "0.5*u(1)*(2*(u(2)>=0)-1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write poleb"
+      Position [620, 488, 720, 512]
+      GotoTag "poleb"
+    }
+    Block {
+      BlockType From
+      Name "Calc refc read m"
+      Position [310, 556, 410, 580]
+      GotoTag "m"
+    }
+    Block {
+      BlockType From
+      Name "Calc refc read theta"
+      Position [310, 586, 410, 610]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc refc inputs"
+      Position [440, 556, 445, 610]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc refc"
+      Position [471, 574, 585, 598]
+      Expr "u(1)*sin(u(2)+2*3.141592653589793/3)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write refc"
+      Position [620, 574, 720, 598]
+      GotoTag "refc"
+    }
+    Block {
+      BlockType From
+      Name "Calc polec read Vdc"
+      Position [310, 642, 410, 666]
+      GotoTag "Vdc"
+    }
+    Block {
+      BlockType From
+      Name "Calc polec read refc"
+      Position [310, 672, 410, 696]
+      GotoTag "refc"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc polec inputs"
+      Position [440, 642, 445, 696]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc polec"
+      Position [471, 660, 585, 684]
+      Expr "0.5*u(1)*(2*(u(2)>=0)-1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write polec"
+      Position [620, 660, 720, 684]
+      GotoTag "polec"
+    }
+    Block {
+      BlockType From
+      Name "Calc neutral read polea"
+      Position [310, 728, 410, 752]
+      GotoTag "polea"
+    }
+    Block {
+      BlockType From
+      Name "Calc neutral read poleb"
+      Position [310, 758, 410, 782]
+      GotoTag "poleb"
+    }
+    Block {
+      BlockType From
+      Name "Calc neutral read polec"
+      Position [310, 788, 410, 812]
+      GotoTag "polec"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc neutral inputs"
+      Position [440, 728, 445, 812]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc neutral"
+      Position [471, 761, 585, 785]
+      Expr "(u(1)+u(2)+u(3))/3"
+    }
+    Block {
+      BlockType Goto
+      Name "Write neutral"
+      Position [620, 761, 720, 785]
+      GotoTag "neutral"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read polea"
+      Position [310, 844, 410, 868]
+      GotoTag "polea"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read neutral"
+      Position [310, 874, 410, 898]
+      GotoTag "neutral"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc vout inputs"
+      Position [440, 844, 445, 898]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vout"
+      Position [471, 862, 585, 886]
+      Expr "u(1)-u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vout"
+      Position [620, 862, 720, 886]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Calc vab read polea"
+      Position [310, 930, 410, 954]
+      GotoTag "polea"
+    }
+    Block {
+      BlockType From
+      Name "Calc vab read poleb"
+      Position [310, 960, 410, 984]
+      GotoTag "poleb"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc vab inputs"
+      Position [440, 930, 445, 984]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vab"
+      Position [471, 948, 585, 972]
+      Expr "u(1)-u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vab"
+      Position [620, 948, 720, 972]
+      GotoTag "vab"
+    }
+    Block {
+      BlockType From
+      Name "Calc ic read ia"
+      Position [310, 1016, 410, 1040]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Calc ic read ib"
+      Position [310, 1046, 410, 1070]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc ic inputs"
+      Position [440, 1016, 445, 1070]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc ic"
+      Position [471, 1034, 585, 1058]
+      Expr "-u(1)-u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ic"
+      Position [620, 1034, 720, 1058]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read vout"
+      Position [775, 40, 875, 64]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read R"
+      Position [775, 70, 875, 94]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read ia"
+      Position [775, 100, 875, 124]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read L"
+      Position [775, 130, 875, 154]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ia inputs"
+      Position [905, 40, 910, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ia"
+      Position [936, 88, 1050, 112]
+      Expr "(u(1)-u(2)*u(3))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ia"
+      Position [1065, 88, 1130, 116]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ia"
+      Position [1160, 88, 1260, 112]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read poleb"
+      Position [775, 186, 875, 210]
+      GotoTag "poleb"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read neutral"
+      Position [775, 216, 875, 240]
+      GotoTag "neutral"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read R"
+      Position [775, 246, 875, 270]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read ib"
+      Position [775, 276, 875, 300]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read L"
+      Position [775, 306, 875, 330]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ib inputs"
+      Position [905, 186, 910, 330]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ib"
+      Position [936, 249, 1050, 273]
+      Expr "(u(1)-u(2)-u(3)*u(4))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ib"
+      Position [1065, 249, 1130, 277]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ib"
+      Position [1160, 249, 1260, 273]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vab"
+      Position [1340, 40, 1440, 64]
+      GotoTag "vab"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vout"
+      Position [1340, 70, 1440, 94]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ia"
+      Position [1340, 100, 1440, 124]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ib"
+      Position [1340, 130, 1440, 154]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ic"
+      Position [1340, 160, 1440, 184]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 184]
+      Inputs "5"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "Simulation time"
+      SrcPort 1
+      DstBlock "Write t"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vdc"
+      SrcPort 1
+      DstBlock "Write Vdc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Hz"
+      SrcPort 1
+      DstBlock "Write Hz"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "fsw"
+      SrcPort 1
+      DstBlock "Write fsw"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "m"
+      SrcPort 1
+      DstBlock "Write m"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "L"
+      SrcPort 1
+      DstBlock "Write L"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta read Hz"
+      SrcPort 1
+      DstBlock "Calc theta inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta read t"
+      SrcPort 1
+      DstBlock "Calc theta inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc theta inputs"
+      SrcPort 1
+      DstBlock "Calc theta"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta"
+      SrcPort 1
+      DstBlock "Write theta"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc frac read fsw"
+      SrcPort 1
+      DstBlock "Calc frac inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc frac read t"
+      SrcPort 1
+      DstBlock "Calc frac inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc frac inputs"
+      SrcPort 1
+      DstBlock "Calc frac"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc frac"
+      SrcPort 1
+      DstBlock "Write frac"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refa read m"
+      SrcPort 1
+      DstBlock "Calc refa inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refa read theta"
+      SrcPort 1
+      DstBlock "Calc refa inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc refa inputs"
+      SrcPort 1
+      DstBlock "Calc refa"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refa"
+      SrcPort 1
+      DstBlock "Write refa"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polea read Vdc"
+      SrcPort 1
+      DstBlock "Calc polea inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polea read refa"
+      SrcPort 1
+      DstBlock "Calc polea inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc polea inputs"
+      SrcPort 1
+      DstBlock "Calc polea"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polea"
+      SrcPort 1
+      DstBlock "Write polea"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refb read m"
+      SrcPort 1
+      DstBlock "Calc refb inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refb read theta"
+      SrcPort 1
+      DstBlock "Calc refb inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc refb inputs"
+      SrcPort 1
+      DstBlock "Calc refb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refb"
+      SrcPort 1
+      DstBlock "Write refb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc poleb read Vdc"
+      SrcPort 1
+      DstBlock "Calc poleb inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc poleb read refb"
+      SrcPort 1
+      DstBlock "Calc poleb inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc poleb inputs"
+      SrcPort 1
+      DstBlock "Calc poleb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc poleb"
+      SrcPort 1
+      DstBlock "Write poleb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refc read m"
+      SrcPort 1
+      DstBlock "Calc refc inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refc read theta"
+      SrcPort 1
+      DstBlock "Calc refc inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc refc inputs"
+      SrcPort 1
+      DstBlock "Calc refc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc refc"
+      SrcPort 1
+      DstBlock "Write refc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polec read Vdc"
+      SrcPort 1
+      DstBlock "Calc polec inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polec read refc"
+      SrcPort 1
+      DstBlock "Calc polec inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc polec inputs"
+      SrcPort 1
+      DstBlock "Calc polec"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc polec"
+      SrcPort 1
+      DstBlock "Write polec"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc neutral read polea"
+      SrcPort 1
+      DstBlock "Calc neutral inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc neutral read poleb"
+      SrcPort 1
+      DstBlock "Calc neutral inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc neutral read polec"
+      SrcPort 1
+      DstBlock "Calc neutral inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc neutral inputs"
+      SrcPort 1
+      DstBlock "Calc neutral"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc neutral"
+      SrcPort 1
+      DstBlock "Write neutral"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout read polea"
+      SrcPort 1
+      DstBlock "Calc vout inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout read neutral"
+      SrcPort 1
+      DstBlock "Calc vout inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc vout inputs"
+      SrcPort 1
+      DstBlock "Calc vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout"
+      SrcPort 1
+      DstBlock "Write vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vab read polea"
+      SrcPort 1
+      DstBlock "Calc vab inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vab read poleb"
+      SrcPort 1
+      DstBlock "Calc vab inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc vab inputs"
+      SrcPort 1
+      DstBlock "Calc vab"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vab"
+      SrcPort 1
+      DstBlock "Write vab"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ic read ia"
+      SrcPort 1
+      DstBlock "Calc ic inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ic read ib"
+      SrcPort 1
+      DstBlock "Calc ic inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc ic inputs"
+      SrcPort 1
+      DstBlock "Calc ic"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ic"
+      SrcPort 1
+      DstBlock "Write ic"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read vout"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read R"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ia read ia"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ia read L"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ia inputs"
+      SrcPort 1
+      DstBlock "Rate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia"
+      SrcPort 1
+      DstBlock "Integrate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ia"
+      SrcPort 1
+      DstBlock "Write ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib read poleb"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib read neutral"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ib read R"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ib read ib"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ib read L"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate ib inputs"
+      SrcPort 1
+      DstBlock "Rate ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib"
+      SrcPort 1
+      DstBlock "Integrate ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ib"
+      SrcPort 1
+      DstBlock "Write ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vab"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vout"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read ia"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read ib"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements read ic"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

@@ -1,0 +1,441 @@
+Model {
+  Name "em_thyristor_three"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "2e-05"
+  StopTime "0.08"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_thyristor_three"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Clock
+      Name "Simulation time"
+      Position [30, 40, 130, 64]
+    }
+    Block {
+      BlockType Goto
+      Name "Write t"
+      Position [160, 40, 260, 64]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Constant
+      Name "Vpk"
+      Position [30, 92, 130, 116]
+      Value "100"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vpk"
+      Position [160, 92, 260, 116]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType Constant
+      Name "Hz"
+      Position [30, 144, 130, 168]
+      Value "50"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Hz"
+      Position [160, 144, 260, 168]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 196, 130, 220]
+      Value "12"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 196, 260, 220]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "alpha"
+      Position [30, 248, 130, 272]
+      Value "0.5235987755982988"
+    }
+    Block {
+      BlockType Goto
+      Name "Write alpha"
+      Position [160, 248, 260, 272]
+      GotoTag "alpha"
+    }
+    Block {
+      BlockType Constant
+      Name "L"
+      Position [30, 300, 130, 324]
+      Value "0.2"
+    }
+    Block {
+      BlockType Goto
+      Name "Write L"
+      Position [160, 300, 260, 324]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Calc theta read Hz"
+      Position [310, 40, 410, 64]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType From
+      Name "Calc theta read t"
+      Position [310, 70, 410, 94]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc theta inputs"
+      Position [440, 40, 445, 94]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc theta"
+      Position [471, 58, 585, 82]
+      Expr "2*3.141592653589793*u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write theta"
+      Position [620, 58, 720, 82]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType From
+      Name "Calc sector read theta"
+      Position [310, 126, 410, 150]
+      GotoTag "theta"
+    }
+    Block {
+      BlockType From
+      Name "Calc sector read alpha"
+      Position [310, 156, 410, 180]
+      GotoTag "alpha"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc sector inputs"
+      Position [440, 126, 445, 180]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc sector"
+      Position [471, 144, 585, 168]
+      Expr "u(1)-u(2)+3.141592653589793/6"
+    }
+    Block {
+      BlockType Goto
+      Name "Write sector"
+      Position [620, 144, 720, 168]
+      GotoTag "sector"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read Vpk"
+      Position [310, 212, 410, 236]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read sector"
+      Position [310, 242, 410, 266]
+      GotoTag "sector"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read alpha"
+      Position [310, 272, 410, 296]
+      GotoTag "alpha"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc vout inputs"
+      Position [440, 212, 445, 296]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vout"
+      Position [471, 245, 585, 269]
+      Expr "sqrt(3)*u(1)*cos(u(2)-floor(u(2)/(3.141592653589793/3))*(3.141592653589793/3)-3.141592653589793/6+u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vout"
+      Position [620, 245, 720, 269]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Rate current read vout"
+      Position [775, 40, 875, 64]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Rate current read R"
+      Position [775, 70, 875, 94]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate current read current"
+      Position [775, 100, 875, 124]
+      GotoTag "current"
+    }
+    Block {
+      BlockType From
+      Name "Rate current read L"
+      Position [775, 130, 875, 154]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate current inputs"
+      Position [905, 40, 910, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate current"
+      Position [936, 88, 1050, 112]
+      Expr "(u(1)-u(2)*u(3))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate current"
+      Position [1065, 88, 1130, 116]
+      InitialCondition "5"
+    }
+    Block {
+      BlockType Goto
+      Name "Write current"
+      Position [1160, 88, 1260, 112]
+      GotoTag "current"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vout"
+      Position [1340, 40, 1440, 64]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read current"
+      Position [1340, 70, 1440, 94]
+      GotoTag "current"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 94]
+      Inputs "2"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "Simulation time"
+      SrcPort 1
+      DstBlock "Write t"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vpk"
+      SrcPort 1
+      DstBlock "Write Vpk"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Hz"
+      SrcPort 1
+      DstBlock "Write Hz"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "alpha"
+      SrcPort 1
+      DstBlock "Write alpha"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "L"
+      SrcPort 1
+      DstBlock "Write L"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta read Hz"
+      SrcPort 1
+      DstBlock "Calc theta inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta read t"
+      SrcPort 1
+      DstBlock "Calc theta inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc theta inputs"
+      SrcPort 1
+      DstBlock "Calc theta"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc theta"
+      SrcPort 1
+      DstBlock "Write theta"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc sector read theta"
+      SrcPort 1
+      DstBlock "Calc sector inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc sector read alpha"
+      SrcPort 1
+      DstBlock "Calc sector inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc sector inputs"
+      SrcPort 1
+      DstBlock "Calc sector"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc sector"
+      SrcPort 1
+      DstBlock "Write sector"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout read Vpk"
+      SrcPort 1
+      DstBlock "Calc vout inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout read sector"
+      SrcPort 1
+      DstBlock "Calc vout inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc vout read alpha"
+      SrcPort 1
+      DstBlock "Calc vout inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc vout inputs"
+      SrcPort 1
+      DstBlock "Calc vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout"
+      SrcPort 1
+      DstBlock "Write vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate current read vout"
+      SrcPort 1
+      DstBlock "Rate current inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate current read R"
+      SrcPort 1
+      DstBlock "Rate current inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate current read current"
+      SrcPort 1
+      DstBlock "Rate current inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate current read L"
+      SrcPort 1
+      DstBlock "Rate current inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate current inputs"
+      SrcPort 1
+      DstBlock "Rate current"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate current"
+      SrcPort 1
+      DstBlock "Integrate current"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate current"
+      SrcPort 1
+      DstBlock "Write current"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vout"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read current"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

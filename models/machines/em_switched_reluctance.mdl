@@ -1,0 +1,1396 @@
+Model {
+  Name "em_switched_reluctance"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "0.0001"
+  StopTime "0.5"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_switched_reluctance"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 40, 130, 64]
+      Value "2"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 40, 260, 64]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "V"
+      Position [30, 92, 130, 116]
+      Value "12"
+    }
+    Block {
+      BlockType Goto
+      Name "Write V"
+      Position [160, 92, 260, 116]
+      GotoTag "V"
+    }
+    Block {
+      BlockType Constant
+      Name "L0"
+      Position [30, 144, 130, 168]
+      Value "0.025"
+    }
+    Block {
+      BlockType Goto
+      Name "Write L0"
+      Position [160, 144, 260, 168]
+      GotoTag "L0"
+    }
+    Block {
+      BlockType Constant
+      Name "Lamp"
+      Position [30, 196, 130, 220]
+      Value "0.012"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Lamp"
+      Position [160, 196, 260, 220]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType Constant
+      Name "Nr"
+      Position [30, 248, 130, 272]
+      Value "4"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Nr"
+      Position [160, 248, 260, 272]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType Constant
+      Name "J"
+      Position [30, 300, 130, 324]
+      Value "0.005"
+    }
+    Block {
+      BlockType Goto
+      Name "Write J"
+      Position [160, 300, 260, 324]
+      GotoTag "J"
+    }
+    Block {
+      BlockType Constant
+      Name "B"
+      Position [30, 352, 130, 376]
+      Value "0.003"
+    }
+    Block {
+      BlockType Goto
+      Name "Write B"
+      Position [160, 352, 260, 376]
+      GotoTag "B"
+    }
+    Block {
+      BlockType From
+      Name "Calc anga read Nr"
+      Position [310, 40, 410, 64]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc anga read angle"
+      Position [310, 70, 410, 94]
+      GotoTag "angle"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc anga inputs"
+      Position [440, 40, 445, 94]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc anga"
+      Position [471, 58, 585, 82]
+      Expr "u(1)*u(2)+0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write anga"
+      Position [620, 58, 720, 82]
+      GotoTag "anga"
+    }
+    Block {
+      BlockType From
+      Name "Calc La read L0"
+      Position [310, 126, 410, 150]
+      GotoTag "L0"
+    }
+    Block {
+      BlockType From
+      Name "Calc La read Lamp"
+      Position [310, 156, 410, 180]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc La read anga"
+      Position [310, 186, 410, 210]
+      GotoTag "anga"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc La inputs"
+      Position [440, 126, 445, 210]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc La"
+      Position [471, 159, 585, 183]
+      Expr "u(1)-u(2)*cos(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write La"
+      Position [620, 159, 720, 183]
+      GotoTag "La"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopea read Nr"
+      Position [310, 242, 410, 266]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopea read Lamp"
+      Position [310, 272, 410, 296]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopea read anga"
+      Position [310, 302, 410, 326]
+      GotoTag "anga"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc slopea inputs"
+      Position [440, 242, 445, 326]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc slopea"
+      Position [471, 275, 585, 299]
+      Expr "u(1)*u(2)*sin(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write slopea"
+      Position [620, 275, 720, 299]
+      GotoTag "slopea"
+    }
+    Block {
+      BlockType From
+      Name "Calc angb read Nr"
+      Position [310, 358, 410, 382]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc angb read angle"
+      Position [310, 388, 410, 412]
+      GotoTag "angle"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc angb inputs"
+      Position [440, 358, 445, 412]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc angb"
+      Position [471, 376, 585, 400]
+      Expr "u(1)*u(2)+-2*3.141592653589793/3"
+    }
+    Block {
+      BlockType Goto
+      Name "Write angb"
+      Position [620, 376, 720, 400]
+      GotoTag "angb"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lb read L0"
+      Position [310, 444, 410, 468]
+      GotoTag "L0"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lb read Lamp"
+      Position [310, 474, 410, 498]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lb read angb"
+      Position [310, 504, 410, 528]
+      GotoTag "angb"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc Lb inputs"
+      Position [440, 444, 445, 528]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc Lb"
+      Position [471, 477, 585, 501]
+      Expr "u(1)-u(2)*cos(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Lb"
+      Position [620, 477, 720, 501]
+      GotoTag "Lb"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopeb read Nr"
+      Position [310, 560, 410, 584]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopeb read Lamp"
+      Position [310, 590, 410, 614]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopeb read angb"
+      Position [310, 620, 410, 644]
+      GotoTag "angb"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc slopeb inputs"
+      Position [440, 560, 445, 644]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc slopeb"
+      Position [471, 593, 585, 617]
+      Expr "u(1)*u(2)*sin(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write slopeb"
+      Position [620, 593, 720, 617]
+      GotoTag "slopeb"
+    }
+    Block {
+      BlockType From
+      Name "Calc angc read Nr"
+      Position [310, 676, 410, 700]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc angc read angle"
+      Position [310, 706, 410, 730]
+      GotoTag "angle"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc angc inputs"
+      Position [440, 676, 445, 730]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc angc"
+      Position [471, 694, 585, 718]
+      Expr "u(1)*u(2)+2*3.141592653589793/3"
+    }
+    Block {
+      BlockType Goto
+      Name "Write angc"
+      Position [620, 694, 720, 718]
+      GotoTag "angc"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lc read L0"
+      Position [310, 762, 410, 786]
+      GotoTag "L0"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lc read Lamp"
+      Position [310, 792, 410, 816]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc Lc read angc"
+      Position [310, 822, 410, 846]
+      GotoTag "angc"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc Lc inputs"
+      Position [440, 762, 445, 846]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc Lc"
+      Position [471, 795, 585, 819]
+      Expr "u(1)-u(2)*cos(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Lc"
+      Position [620, 795, 720, 819]
+      GotoTag "Lc"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopec read Nr"
+      Position [310, 878, 410, 902]
+      GotoTag "Nr"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopec read Lamp"
+      Position [310, 908, 410, 932]
+      GotoTag "Lamp"
+    }
+    Block {
+      BlockType From
+      Name "Calc slopec read angc"
+      Position [310, 938, 410, 962]
+      GotoTag "angc"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc slopec inputs"
+      Position [440, 878, 445, 962]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc slopec"
+      Position [471, 911, 585, 935]
+      Expr "u(1)*u(2)*sin(u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write slopec"
+      Position [620, 911, 720, 935]
+      GotoTag "slopec"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read ia"
+      Position [310, 994, 410, 1018]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read slopea"
+      Position [310, 1024, 410, 1048]
+      GotoTag "slopea"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read ib"
+      Position [310, 1054, 410, 1078]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read slopeb"
+      Position [310, 1084, 410, 1108]
+      GotoTag "slopeb"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read ic"
+      Position [310, 1114, 410, 1138]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType From
+      Name "Calc torque read slopec"
+      Position [310, 1144, 410, 1168]
+      GotoTag "slopec"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc torque inputs"
+      Position [440, 994, 445, 1168]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc torque"
+      Position [471, 1072, 585, 1096]
+      Expr "0.5*(u(1)^2*u(2)+u(3)^2*u(4)+u(5)^2*u(6))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write torque"
+      Position [620, 1072, 720, 1096]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Calc rpm read speed"
+      Position [310, 1200, 410, 1224]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc rpm"
+      Position [471, 1203, 585, 1227]
+      Expr "u(1)*30/3.141592653589793"
+    }
+    Block {
+      BlockType Goto
+      Name "Write rpm"
+      Position [620, 1203, 720, 1227]
+      GotoTag "rpm"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read V"
+      Position [775, 40, 875, 64]
+      GotoTag "V"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read slopea"
+      Position [775, 70, 875, 94]
+      GotoTag "slopea"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read R"
+      Position [775, 100, 875, 124]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read ia"
+      Position [775, 130, 875, 154]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read speed"
+      Position [775, 160, 875, 184]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate ia read La"
+      Position [775, 190, 875, 214]
+      GotoTag "La"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ia inputs"
+      Position [905, 40, 910, 214]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ia"
+      Position [936, 118, 1050, 142]
+      Expr "(u(1)*(u(2)>0)-u(3)*u(4)-u(4)*u(5)*u(2))/u(6)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ia"
+      Position [1065, 118, 1130, 146]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ia"
+      Position [1160, 118, 1260, 142]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read V"
+      Position [775, 246, 875, 270]
+      GotoTag "V"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read slopeb"
+      Position [775, 276, 875, 300]
+      GotoTag "slopeb"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read R"
+      Position [775, 306, 875, 330]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read ib"
+      Position [775, 336, 875, 360]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read speed"
+      Position [775, 366, 875, 390]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate ib read Lb"
+      Position [775, 396, 875, 420]
+      GotoTag "Lb"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ib inputs"
+      Position [905, 246, 910, 420]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ib"
+      Position [936, 324, 1050, 348]
+      Expr "(u(1)*(u(2)>0)-u(3)*u(4)-u(4)*u(5)*u(2))/u(6)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ib"
+      Position [1065, 324, 1130, 352]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ib"
+      Position [1160, 324, 1260, 348]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read V"
+      Position [775, 452, 875, 476]
+      GotoTag "V"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read slopec"
+      Position [775, 482, 875, 506]
+      GotoTag "slopec"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read R"
+      Position [775, 512, 875, 536]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read ic"
+      Position [775, 542, 875, 566]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read speed"
+      Position [775, 572, 875, 596]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate ic read Lc"
+      Position [775, 602, 875, 626]
+      GotoTag "Lc"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate ic inputs"
+      Position [905, 452, 910, 626]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate ic"
+      Position [936, 530, 1050, 554]
+      Expr "(u(1)*(u(2)>0)-u(3)*u(4)-u(4)*u(5)*u(2))/u(6)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate ic"
+      Position [1065, 530, 1130, 558]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ic"
+      Position [1160, 530, 1260, 554]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType From
+      Name "Rate angle read speed"
+      Position [775, 658, 875, 682]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate angle"
+      Position [936, 661, 1050, 685]
+      Expr "u(1)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate angle"
+      Position [1065, 661, 1130, 689]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write angle"
+      Position [1160, 661, 1260, 685]
+      GotoTag "angle"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read torque"
+      Position [775, 714, 875, 738]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read B"
+      Position [775, 744, 875, 768]
+      GotoTag "B"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read speed"
+      Position [775, 774, 875, 798]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Rate speed read J"
+      Position [775, 804, 875, 828]
+      GotoTag "J"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate speed inputs"
+      Position [905, 714, 910, 828]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate speed"
+      Position [936, 762, 1050, 786]
+      Expr "(u(1)-u(2)*u(3))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate speed"
+      Position [1065, 762, 1130, 790]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write speed"
+      Position [1160, 762, 1260, 786]
+      GotoTag "speed"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read rpm"
+      Position [1340, 40, 1440, 64]
+      GotoTag "rpm"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read torque"
+      Position [1340, 70, 1440, 94]
+      GotoTag "torque"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ia"
+      Position [1340, 100, 1440, 124]
+      GotoTag "ia"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ib"
+      Position [1340, 130, 1440, 154]
+      GotoTag "ib"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ic"
+      Position [1340, 160, 1440, 184]
+      GotoTag "ic"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 184]
+      Inputs "5"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "V"
+      SrcPort 1
+      DstBlock "Write V"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "L0"
+      SrcPort 1
+      DstBlock "Write L0"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Lamp"
+      SrcPort 1
+      DstBlock "Write Lamp"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Nr"
+      SrcPort 1
+      DstBlock "Write Nr"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "J"
+      SrcPort 1
+      DstBlock "Write J"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "B"
+      SrcPort 1
+      DstBlock "Write B"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc anga read Nr"
+      SrcPort 1
+      DstBlock "Calc anga inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc anga read angle"
+      SrcPort 1
+      DstBlock "Calc anga inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc anga inputs"
+      SrcPort 1
+      DstBlock "Calc anga"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc anga"
+      SrcPort 1
+      DstBlock "Write anga"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc La read L0"
+      SrcPort 1
+      DstBlock "Calc La inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc La read Lamp"
+      SrcPort 1
+      DstBlock "Calc La inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc La read anga"
+      SrcPort 1
+      DstBlock "Calc La inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc La inputs"
+      SrcPort 1
+      DstBlock "Calc La"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc La"
+      SrcPort 1
+      DstBlock "Write La"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopea read Nr"
+      SrcPort 1
+      DstBlock "Calc slopea inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopea read Lamp"
+      SrcPort 1
+      DstBlock "Calc slopea inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc slopea read anga"
+      SrcPort 1
+      DstBlock "Calc slopea inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc slopea inputs"
+      SrcPort 1
+      DstBlock "Calc slopea"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopea"
+      SrcPort 1
+      DstBlock "Write slopea"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angb read Nr"
+      SrcPort 1
+      DstBlock "Calc angb inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angb read angle"
+      SrcPort 1
+      DstBlock "Calc angb inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc angb inputs"
+      SrcPort 1
+      DstBlock "Calc angb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angb"
+      SrcPort 1
+      DstBlock "Write angb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lb read L0"
+      SrcPort 1
+      DstBlock "Calc Lb inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lb read Lamp"
+      SrcPort 1
+      DstBlock "Calc Lb inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc Lb read angb"
+      SrcPort 1
+      DstBlock "Calc Lb inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc Lb inputs"
+      SrcPort 1
+      DstBlock "Calc Lb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lb"
+      SrcPort 1
+      DstBlock "Write Lb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopeb read Nr"
+      SrcPort 1
+      DstBlock "Calc slopeb inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopeb read Lamp"
+      SrcPort 1
+      DstBlock "Calc slopeb inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc slopeb read angb"
+      SrcPort 1
+      DstBlock "Calc slopeb inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc slopeb inputs"
+      SrcPort 1
+      DstBlock "Calc slopeb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopeb"
+      SrcPort 1
+      DstBlock "Write slopeb"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angc read Nr"
+      SrcPort 1
+      DstBlock "Calc angc inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angc read angle"
+      SrcPort 1
+      DstBlock "Calc angc inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc angc inputs"
+      SrcPort 1
+      DstBlock "Calc angc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc angc"
+      SrcPort 1
+      DstBlock "Write angc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lc read L0"
+      SrcPort 1
+      DstBlock "Calc Lc inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lc read Lamp"
+      SrcPort 1
+      DstBlock "Calc Lc inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc Lc read angc"
+      SrcPort 1
+      DstBlock "Calc Lc inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc Lc inputs"
+      SrcPort 1
+      DstBlock "Calc Lc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc Lc"
+      SrcPort 1
+      DstBlock "Write Lc"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopec read Nr"
+      SrcPort 1
+      DstBlock "Calc slopec inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopec read Lamp"
+      SrcPort 1
+      DstBlock "Calc slopec inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc slopec read angc"
+      SrcPort 1
+      DstBlock "Calc slopec inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc slopec inputs"
+      SrcPort 1
+      DstBlock "Calc slopec"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc slopec"
+      SrcPort 1
+      DstBlock "Write slopec"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque read ia"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque read slopea"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc torque read ib"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc torque read slopeb"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc torque read ic"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Calc torque read slopec"
+      SrcPort 1
+      DstBlock "Calc torque inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Calc torque inputs"
+      SrcPort 1
+      DstBlock "Calc torque"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc torque"
+      SrcPort 1
+      DstBlock "Write torque"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc rpm read speed"
+      SrcPort 1
+      DstBlock "Calc rpm"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc rpm"
+      SrcPort 1
+      DstBlock "Write rpm"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read V"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia read slopea"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ia read R"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ia read ia"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ia read speed"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate ia read La"
+      SrcPort 1
+      DstBlock "Rate ia inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Rate ia inputs"
+      SrcPort 1
+      DstBlock "Rate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ia"
+      SrcPort 1
+      DstBlock "Integrate ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ia"
+      SrcPort 1
+      DstBlock "Write ia"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib read V"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib read slopeb"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ib read R"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ib read ib"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ib read speed"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate ib read Lb"
+      SrcPort 1
+      DstBlock "Rate ib inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Rate ib inputs"
+      SrcPort 1
+      DstBlock "Rate ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ib"
+      SrcPort 1
+      DstBlock "Integrate ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ib"
+      SrcPort 1
+      DstBlock "Write ib"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ic read V"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ic read slopec"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate ic read R"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate ic read ic"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate ic read speed"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate ic read Lc"
+      SrcPort 1
+      DstBlock "Rate ic inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Rate ic inputs"
+      SrcPort 1
+      DstBlock "Rate ic"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate ic"
+      SrcPort 1
+      DstBlock "Integrate ic"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate ic"
+      SrcPort 1
+      DstBlock "Write ic"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate angle read speed"
+      SrcPort 1
+      DstBlock "Rate angle"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate angle"
+      SrcPort 1
+      DstBlock "Integrate angle"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate angle"
+      SrcPort 1
+      DstBlock "Write angle"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed read torque"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed read B"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate speed read speed"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate speed read J"
+      SrcPort 1
+      DstBlock "Rate speed inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate speed inputs"
+      SrcPort 1
+      DstBlock "Rate speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate speed"
+      SrcPort 1
+      DstBlock "Integrate speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate speed"
+      SrcPort 1
+      DstBlock "Write speed"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read rpm"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read torque"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read ia"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read ib"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements read ic"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

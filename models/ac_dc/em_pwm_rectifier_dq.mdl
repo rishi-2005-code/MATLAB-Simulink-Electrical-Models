@@ -1,0 +1,1012 @@
+Model {
+  Name "em_pwm_rectifier_dq"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "2e-05"
+  StopTime "0.15"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_pwm_rectifier_dq"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Constant
+      Name "Vpk"
+      Position [30, 40, 130, 64]
+      Value "100"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vpk"
+      Position [160, 40, 260, 64]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType Constant
+      Name "Hz"
+      Position [30, 92, 130, 116]
+      Value "50"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Hz"
+      Position [160, 92, 260, 116]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType Constant
+      Name "L"
+      Position [30, 144, 130, 168]
+      Value "0.005"
+    }
+    Block {
+      BlockType Goto
+      Name "Write L"
+      Position [160, 144, 260, 168]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 196, 130, 220]
+      Value "0.25"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 196, 260, 220]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "C"
+      Position [30, 248, 130, 272]
+      Value "0.001"
+    }
+    Block {
+      BlockType Goto
+      Name "Write C"
+      Position [160, 248, 260, 272]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Constant
+      Name "Vref"
+      Position [30, 300, 130, 324]
+      Value "250"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vref"
+      Position [160, 300, 260, 324]
+      GotoTag "Vref"
+    }
+    Block {
+      BlockType Constant
+      Name "Rload"
+      Position [30, 352, 130, 376]
+      Value "120"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Rload"
+      Position [160, 352, 260, 376]
+      GotoTag "Rload"
+    }
+    Block {
+      BlockType Constant
+      Name "Kv"
+      Position [30, 404, 130, 428]
+      Value "0.12"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Kv"
+      Position [160, 404, 260, 428]
+      GotoTag "Kv"
+    }
+    Block {
+      BlockType Constant
+      Name "Ki"
+      Position [30, 456, 130, 480]
+      Value "4"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Ki"
+      Position [160, 456, 260, 480]
+      GotoTag "Ki"
+    }
+    Block {
+      BlockType From
+      Name "Calc we read Hz"
+      Position [310, 40, 410, 64]
+      GotoTag "Hz"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc we"
+      Position [471, 43, 585, 67]
+      Expr "2*3.141592653589793*u(1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write we"
+      Position [620, 43, 720, 67]
+      GotoTag "we"
+    }
+    Block {
+      BlockType From
+      Name "Calc iref read Vref"
+      Position [310, 96, 410, 120]
+      GotoTag "Vref"
+    }
+    Block {
+      BlockType From
+      Name "Calc iref read Vpk"
+      Position [310, 126, 410, 150]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType From
+      Name "Calc iref read Rload"
+      Position [310, 156, 410, 180]
+      GotoTag "Rload"
+    }
+    Block {
+      BlockType From
+      Name "Calc iref read Kv"
+      Position [310, 186, 410, 210]
+      GotoTag "Kv"
+    }
+    Block {
+      BlockType From
+      Name "Calc iref read vbus"
+      Position [310, 216, 410, 240]
+      GotoTag "vbus"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc iref inputs"
+      Position [440, 96, 445, 240]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc iref"
+      Position [471, 159, 585, 183]
+      Expr "u(1)^2/(1.5*u(2)*u(3))+u(4)*(u(1)-u(5))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write iref"
+      Position [620, 159, 720, 183]
+      GotoTag "iref"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read Vpk"
+      Position [310, 272, 410, 296]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read R"
+      Position [310, 302, 410, 326]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read idq"
+      Position [310, 332, 410, 356]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read we"
+      Position [310, 362, 410, 386]
+      GotoTag "we"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read L"
+      Position [310, 392, 410, 416]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read iqq"
+      Position [310, 422, 410, 446]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read Ki"
+      Position [310, 452, 410, 476]
+      GotoTag "Ki"
+    }
+    Block {
+      BlockType From
+      Name "Calc vd read iref"
+      Position [310, 482, 410, 506]
+      GotoTag "iref"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc vd inputs"
+      Position [440, 272, 445, 506]
+      Inputs "8"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vd"
+      Position [471, 380, 585, 404]
+      Expr "u(1)-u(2)*u(3)+u(4)*u(5)*u(6)-u(7)*(u(8)-u(3))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vd"
+      Position [620, 380, 720, 404]
+      GotoTag "vd"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read R"
+      Position [310, 538, 410, 562]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read iqq"
+      Position [310, 568, 410, 592]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read we"
+      Position [310, 598, 410, 622]
+      GotoTag "we"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read L"
+      Position [310, 628, 410, 652]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read idq"
+      Position [310, 658, 410, 682]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Calc vq read Ki"
+      Position [310, 688, 410, 712]
+      GotoTag "Ki"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc vq inputs"
+      Position [440, 538, 445, 712]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vq"
+      Position [471, 616, 585, 640]
+      Expr "-u(1)*u(2)-u(3)*u(4)*u(5)+u(6)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vq"
+      Position [620, 616, 720, 640]
+      GotoTag "vq"
+    }
+    Block {
+      BlockType From
+      Name "Calc ac_power read vd"
+      Position [310, 744, 410, 768]
+      GotoTag "vd"
+    }
+    Block {
+      BlockType From
+      Name "Calc ac_power read idq"
+      Position [310, 774, 410, 798]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Calc ac_power read vq"
+      Position [310, 804, 410, 828]
+      GotoTag "vq"
+    }
+    Block {
+      BlockType From
+      Name "Calc ac_power read iqq"
+      Position [310, 834, 410, 858]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc ac_power inputs"
+      Position [440, 744, 445, 858]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc ac_power"
+      Position [471, 792, 585, 816]
+      Expr "1.5*(u(1)*u(2)+u(3)*u(4))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write ac_power"
+      Position [620, 792, 720, 816]
+      GotoTag "ac_power"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read Vpk"
+      Position [775, 40, 875, 64]
+      GotoTag "Vpk"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read R"
+      Position [775, 70, 875, 94]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read idq"
+      Position [775, 100, 875, 124]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read we"
+      Position [775, 130, 875, 154]
+      GotoTag "we"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read L"
+      Position [775, 160, 875, 184]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read iqq"
+      Position [775, 190, 875, 214]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Rate idq read vd"
+      Position [775, 220, 875, 244]
+      GotoTag "vd"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate idq inputs"
+      Position [905, 40, 910, 244]
+      Inputs "7"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate idq"
+      Position [936, 133, 1050, 157]
+      Expr "(u(1)-u(2)*u(3)+u(4)*u(5)*u(6)-u(7))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate idq"
+      Position [1065, 133, 1130, 161]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write idq"
+      Position [1160, 133, 1260, 157]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read R"
+      Position [775, 276, 875, 300]
+      GotoTag "R"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read iqq"
+      Position [775, 306, 875, 330]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read we"
+      Position [775, 336, 875, 360]
+      GotoTag "we"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read L"
+      Position [775, 366, 875, 390]
+      GotoTag "L"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read idq"
+      Position [775, 396, 875, 420]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Rate iqq read vq"
+      Position [775, 426, 875, 450]
+      GotoTag "vq"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate iqq inputs"
+      Position [905, 276, 910, 450]
+      Inputs "6"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate iqq"
+      Position [936, 354, 1050, 378]
+      Expr "(-u(1)*u(2)-u(3)*u(4)*u(5)-u(6))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate iqq"
+      Position [1065, 354, 1130, 382]
+      InitialCondition "0"
+    }
+    Block {
+      BlockType Goto
+      Name "Write iqq"
+      Position [1160, 354, 1260, 378]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Rate vbus read ac_power"
+      Position [775, 482, 875, 506]
+      GotoTag "ac_power"
+    }
+    Block {
+      BlockType From
+      Name "Rate vbus read vbus"
+      Position [775, 512, 875, 536]
+      GotoTag "vbus"
+    }
+    Block {
+      BlockType From
+      Name "Rate vbus read Rload"
+      Position [775, 542, 875, 566]
+      GotoTag "Rload"
+    }
+    Block {
+      BlockType From
+      Name "Rate vbus read C"
+      Position [775, 572, 875, 596]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate vbus inputs"
+      Position [905, 482, 910, 596]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate vbus"
+      Position [936, 530, 1050, 554]
+      Expr "(u(1)/u(2)-u(2)/u(3))/u(4)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate vbus"
+      Position [1065, 530, 1130, 558]
+      InitialCondition "240"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vbus"
+      Position [1160, 530, 1260, 554]
+      GotoTag "vbus"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vbus"
+      Position [1340, 40, 1440, 64]
+      GotoTag "vbus"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read idq"
+      Position [1340, 70, 1440, 94]
+      GotoTag "idq"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read iqq"
+      Position [1340, 100, 1440, 124]
+      GotoTag "iqq"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read ac_power"
+      Position [1340, 130, 1440, 154]
+      GotoTag "ac_power"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "Vpk"
+      SrcPort 1
+      DstBlock "Write Vpk"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Hz"
+      SrcPort 1
+      DstBlock "Write Hz"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "L"
+      SrcPort 1
+      DstBlock "Write L"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "C"
+      SrcPort 1
+      DstBlock "Write C"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vref"
+      SrcPort 1
+      DstBlock "Write Vref"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rload"
+      SrcPort 1
+      DstBlock "Write Rload"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Kv"
+      SrcPort 1
+      DstBlock "Write Kv"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Ki"
+      SrcPort 1
+      DstBlock "Write Ki"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc we read Hz"
+      SrcPort 1
+      DstBlock "Calc we"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc we"
+      SrcPort 1
+      DstBlock "Write we"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc iref read Vref"
+      SrcPort 1
+      DstBlock "Calc iref inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc iref read Vpk"
+      SrcPort 1
+      DstBlock "Calc iref inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc iref read Rload"
+      SrcPort 1
+      DstBlock "Calc iref inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc iref read Kv"
+      SrcPort 1
+      DstBlock "Calc iref inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc iref read vbus"
+      SrcPort 1
+      DstBlock "Calc iref inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Calc iref inputs"
+      SrcPort 1
+      DstBlock "Calc iref"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc iref"
+      SrcPort 1
+      DstBlock "Write iref"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vd read Vpk"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vd read R"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc vd read idq"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc vd read we"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc vd read L"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Calc vd read iqq"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Calc vd read Ki"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 7
+    }
+    Line {
+      SrcBlock "Calc vd read iref"
+      SrcPort 1
+      DstBlock "Calc vd inputs"
+      DstPort 8
+    }
+    Line {
+      SrcBlock "Calc vd inputs"
+      SrcPort 1
+      DstBlock "Calc vd"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vd"
+      SrcPort 1
+      DstBlock "Write vd"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vq read R"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vq read iqq"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc vq read we"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc vq read L"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc vq read idq"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Calc vq read Ki"
+      SrcPort 1
+      DstBlock "Calc vq inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Calc vq inputs"
+      SrcPort 1
+      DstBlock "Calc vq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vq"
+      SrcPort 1
+      DstBlock "Write vq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ac_power read vd"
+      SrcPort 1
+      DstBlock "Calc ac_power inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ac_power read idq"
+      SrcPort 1
+      DstBlock "Calc ac_power inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc ac_power read vq"
+      SrcPort 1
+      DstBlock "Calc ac_power inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc ac_power read iqq"
+      SrcPort 1
+      DstBlock "Calc ac_power inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc ac_power inputs"
+      SrcPort 1
+      DstBlock "Calc ac_power"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc ac_power"
+      SrcPort 1
+      DstBlock "Write ac_power"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate idq read Vpk"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate idq read R"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate idq read idq"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate idq read we"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate idq read L"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate idq read iqq"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Rate idq read vd"
+      SrcPort 1
+      DstBlock "Rate idq inputs"
+      DstPort 7
+    }
+    Line {
+      SrcBlock "Rate idq inputs"
+      SrcPort 1
+      DstBlock "Rate idq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate idq"
+      SrcPort 1
+      DstBlock "Integrate idq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate idq"
+      SrcPort 1
+      DstBlock "Write idq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iqq read R"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iqq read iqq"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate iqq read we"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate iqq read L"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate iqq read idq"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate iqq read vq"
+      SrcPort 1
+      DstBlock "Rate iqq inputs"
+      DstPort 6
+    }
+    Line {
+      SrcBlock "Rate iqq inputs"
+      SrcPort 1
+      DstBlock "Rate iqq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iqq"
+      SrcPort 1
+      DstBlock "Integrate iqq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate iqq"
+      SrcPort 1
+      DstBlock "Write iqq"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vbus read ac_power"
+      SrcPort 1
+      DstBlock "Rate vbus inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vbus read vbus"
+      SrcPort 1
+      DstBlock "Rate vbus inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate vbus read Rload"
+      SrcPort 1
+      DstBlock "Rate vbus inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate vbus read C"
+      SrcPort 1
+      DstBlock "Rate vbus inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate vbus inputs"
+      SrcPort 1
+      DstBlock "Rate vbus"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vbus"
+      SrcPort 1
+      DstBlock "Integrate vbus"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate vbus"
+      SrcPort 1
+      DstBlock "Write vbus"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vbus"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read idq"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read iqq"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read ac_power"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

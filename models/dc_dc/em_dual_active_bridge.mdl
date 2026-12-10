@@ -1,0 +1,597 @@
+Model {
+  Name "em_dual_active_bridge"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "2e-05"
+  StopTime "0.06"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_dual_active_bridge"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Clock
+      Name "Simulation time"
+      Position [30, 40, 130, 64]
+    }
+    Block {
+      BlockType Goto
+      Name "Write t"
+      Position [160, 40, 260, 64]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Constant
+      Name "V1"
+      Position [30, 92, 130, 116]
+      Value "48"
+    }
+    Block {
+      BlockType Goto
+      Name "Write V1"
+      Position [160, 92, 260, 116]
+      GotoTag "V1"
+    }
+    Block {
+      BlockType Constant
+      Name "Vref"
+      Position [30, 144, 130, 168]
+      Value "24"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vref"
+      Position [160, 144, 260, 168]
+      GotoTag "Vref"
+    }
+    Block {
+      BlockType Constant
+      Name "turns"
+      Position [30, 196, 130, 220]
+      Value "2"
+    }
+    Block {
+      BlockType Goto
+      Name "Write turns"
+      Position [160, 196, 260, 220]
+      GotoTag "turns"
+    }
+    Block {
+      BlockType Constant
+      Name "fsw"
+      Position [30, 248, 130, 272]
+      Value "20000"
+    }
+    Block {
+      BlockType Goto
+      Name "Write fsw"
+      Position [160, 248, 260, 272]
+      GotoTag "fsw"
+    }
+    Block {
+      BlockType Constant
+      Name "Llk"
+      Position [30, 300, 130, 324]
+      Value "0.00012"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Llk"
+      Position [160, 300, 260, 324]
+      GotoTag "Llk"
+    }
+    Block {
+      BlockType Constant
+      Name "C"
+      Position [30, 352, 130, 376]
+      Value "0.001"
+    }
+    Block {
+      BlockType Goto
+      Name "Write C"
+      Position [160, 352, 260, 376]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 404, 130, 428]
+      Value "0.6"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 404, 260, 428]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "phi"
+      Position [30, 456, 130, 480]
+      Value "0.32"
+    }
+    Block {
+      BlockType Goto
+      Name "Write phi"
+      Position [160, 456, 260, 480]
+      GotoTag "phi"
+    }
+    Block {
+      BlockType From
+      Name "Calc phase read phi"
+      Position [310, 40, 410, 64]
+      GotoTag "phi"
+    }
+    Block {
+      BlockType From
+      Name "Calc phase read t"
+      Position [310, 70, 410, 94]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc phase inputs"
+      Position [440, 40, 445, 94]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc phase"
+      Position [471, 58, 585, 82]
+      Expr "u(1)*(1-2*(u(2)>=0.025))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write phase"
+      Position [620, 58, 720, 82]
+      GotoTag "phase"
+    }
+    Block {
+      BlockType From
+      Name "Calc transfer read turns"
+      Position [310, 126, 410, 150]
+      GotoTag "turns"
+    }
+    Block {
+      BlockType From
+      Name "Calc transfer read V1"
+      Position [310, 156, 410, 180]
+      GotoTag "V1"
+    }
+    Block {
+      BlockType From
+      Name "Calc transfer read phase"
+      Position [310, 186, 410, 210]
+      GotoTag "phase"
+    }
+    Block {
+      BlockType From
+      Name "Calc transfer read fsw"
+      Position [310, 216, 410, 240]
+      GotoTag "fsw"
+    }
+    Block {
+      BlockType From
+      Name "Calc transfer read Llk"
+      Position [310, 246, 410, 270]
+      GotoTag "Llk"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc transfer inputs"
+      Position [440, 126, 445, 270]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc transfer"
+      Position [471, 189, 585, 213]
+      Expr "u(1)*u(2)*u(3)*(1-abs(u(3))/3.141592653589793)/(2*3.141592653589793*u(4)*u(5))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write transfer"
+      Position [620, 189, 720, 213]
+      GotoTag "transfer"
+    }
+    Block {
+      BlockType From
+      Name "Calc power read transfer"
+      Position [310, 302, 410, 326]
+      GotoTag "transfer"
+    }
+    Block {
+      BlockType From
+      Name "Calc power read vo"
+      Position [310, 332, 410, 356]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc power inputs"
+      Position [440, 302, 445, 356]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc power"
+      Position [471, 320, 585, 344]
+      Expr "u(1)*u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write power"
+      Position [620, 320, 720, 344]
+      GotoTag "power"
+    }
+    Block {
+      BlockType From
+      Name "Calc battery read vo"
+      Position [310, 388, 410, 412]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Calc battery read Vref"
+      Position [310, 418, 410, 442]
+      GotoTag "Vref"
+    }
+    Block {
+      BlockType From
+      Name "Calc battery read R"
+      Position [310, 448, 410, 472]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc battery inputs"
+      Position [440, 388, 445, 472]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc battery"
+      Position [471, 421, 585, 445]
+      Expr "(u(1)-u(2))/u(3)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write battery"
+      Position [620, 421, 720, 445]
+      GotoTag "battery"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read transfer"
+      Position [775, 40, 875, 64]
+      GotoTag "transfer"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read battery"
+      Position [775, 70, 875, 94]
+      GotoTag "battery"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read C"
+      Position [775, 100, 875, 124]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate vo inputs"
+      Position [905, 40, 910, 124]
+      Inputs "3"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate vo"
+      Position [936, 73, 1050, 97]
+      Expr "(u(1)-u(2))/u(3)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate vo"
+      Position [1065, 73, 1130, 101]
+      InitialCondition "24"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vo"
+      Position [1160, 73, 1260, 97]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vo"
+      Position [1340, 40, 1440, 64]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read transfer"
+      Position [1340, 70, 1440, 94]
+      GotoTag "transfer"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read power"
+      Position [1340, 100, 1440, 124]
+      GotoTag "power"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read phase"
+      Position [1340, 130, 1440, 154]
+      GotoTag "phase"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "Simulation time"
+      SrcPort 1
+      DstBlock "Write t"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "V1"
+      SrcPort 1
+      DstBlock "Write V1"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vref"
+      SrcPort 1
+      DstBlock "Write Vref"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "turns"
+      SrcPort 1
+      DstBlock "Write turns"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "fsw"
+      SrcPort 1
+      DstBlock "Write fsw"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Llk"
+      SrcPort 1
+      DstBlock "Write Llk"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "C"
+      SrcPort 1
+      DstBlock "Write C"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "phi"
+      SrcPort 1
+      DstBlock "Write phi"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc phase read phi"
+      SrcPort 1
+      DstBlock "Calc phase inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc phase read t"
+      SrcPort 1
+      DstBlock "Calc phase inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc phase inputs"
+      SrcPort 1
+      DstBlock "Calc phase"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc phase"
+      SrcPort 1
+      DstBlock "Write phase"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc transfer read turns"
+      SrcPort 1
+      DstBlock "Calc transfer inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc transfer read V1"
+      SrcPort 1
+      DstBlock "Calc transfer inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc transfer read phase"
+      SrcPort 1
+      DstBlock "Calc transfer inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc transfer read fsw"
+      SrcPort 1
+      DstBlock "Calc transfer inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc transfer read Llk"
+      SrcPort 1
+      DstBlock "Calc transfer inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Calc transfer inputs"
+      SrcPort 1
+      DstBlock "Calc transfer"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc transfer"
+      SrcPort 1
+      DstBlock "Write transfer"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc power read transfer"
+      SrcPort 1
+      DstBlock "Calc power inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc power read vo"
+      SrcPort 1
+      DstBlock "Calc power inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc power inputs"
+      SrcPort 1
+      DstBlock "Calc power"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc power"
+      SrcPort 1
+      DstBlock "Write power"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc battery read vo"
+      SrcPort 1
+      DstBlock "Calc battery inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc battery read Vref"
+      SrcPort 1
+      DstBlock "Calc battery inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc battery read R"
+      SrcPort 1
+      DstBlock "Calc battery inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc battery inputs"
+      SrcPort 1
+      DstBlock "Calc battery"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc battery"
+      SrcPort 1
+      DstBlock "Write battery"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo read transfer"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo read battery"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate vo read C"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate vo inputs"
+      SrcPort 1
+      DstBlock "Rate vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo"
+      SrcPort 1
+      DstBlock "Integrate vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate vo"
+      SrcPort 1
+      DstBlock "Write vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vo"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read transfer"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read power"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read phase"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}

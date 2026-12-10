@@ -1,0 +1,1687 @@
+[
+  {
+    "id": "im_three_phase",
+    "title": "Three-phase squirrel-cage induction motor",
+    "family": "machines",
+    "model": "models/machines/em_im_three_phase.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsA": 1.4,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012
+    },
+    "states": [
+      "psa",
+      "psb",
+      "pra",
+      "prb",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Amplitude-invariant stationary alpha-beta flux model with a balanced supply, linear magnetic circuit and a quadratic fan load."
+  },
+  {
+    "id": "im_wound_rotor",
+    "title": "Three-phase wound-rotor induction motor",
+    "family": "machines",
+    "model": "models/machines/em_im_wound_rotor.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsA": 1.4,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012,
+      "Rext": 2.2,
+      "bypass": 0.3
+    },
+    "states": [
+      "psa",
+      "psb",
+      "pra",
+      "prb",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Amplitude-invariant stationary alpha-beta flux model with a balanced supply, linear magnetic circuit and a quadratic fan load. External per-phase rotor resistance is bypassed at 0.30 s."
+  },
+  {
+    "id": "im_capacitor_run",
+    "title": "Single-phase permanent-split-capacitor induction motor",
+    "family": "machines",
+    "model": "models/machines/em_im_capacitor_run.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsA": 2.4,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012,
+      "Crun": 0.00017
+    },
+    "states": [
+      "psa",
+      "psb",
+      "pra",
+      "prb",
+      "speed",
+      "vcap"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 2.4,
+    "step": 0.0001,
+    "assumptions": "Orthogonal main (beta) and auxiliary (alpha) windings referred to equal turns; unequal winding resistances produce phase splitting. Both windings remain connected. The auxiliary winding includes a series run capacitor."
+  },
+  {
+    "id": "im_split_phase",
+    "title": "Single-phase resistance-split induction motor",
+    "family": "machines",
+    "model": "models/machines/em_im_split_phase.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsA": 6,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012
+    },
+    "states": [
+      "psa",
+      "psb",
+      "pra",
+      "prb",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 2.4,
+    "step": 0.0001,
+    "assumptions": "Orthogonal main (beta) and auxiliary (alpha) windings referred to equal turns; unequal winding resistances produce phase splitting. Both windings remain connected. Use the starting interval for a resistance-start machine with a cutout switch."
+  },
+  {
+    "id": "im_two_capacitor",
+    "title": "Single-phase capacitor-start capacitor-run induction motor",
+    "family": "machines",
+    "model": "models/machines/em_im_two_capacitor.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsA": 2.4,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012,
+      "Crun": 0.00017,
+      "Cstart": 0.00019,
+      "cutout": 0.8
+    },
+    "states": [
+      "psa",
+      "psb",
+      "pra",
+      "prb",
+      "speed",
+      "vcap"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 2.4,
+    "step": 0.0001,
+    "assumptions": "Orthogonal main (beta) and auxiliary (alpha) windings referred to equal turns; unequal winding resistances produce phase splitting. Both windings remain connected. The auxiliary winding includes a series run capacitor. A parallel start capacitor disconnects at 0.8 s with continuous run-capacitor voltage."
+  },
+  {
+    "id": "im_single_winding",
+    "title": "Single-phase induction motor with open auxiliary winding",
+    "family": "machines",
+    "model": "models/machines/em_im_single_winding.mdl",
+    "parameters": {
+      "Vpk": 120,
+      "Hz": 50,
+      "pp": 2,
+      "RsB": 1.4,
+      "Rr": 1.1,
+      "Ls": 0.126,
+      "Lr": 0.126,
+      "Lm": 0.12,
+      "J": 0.022,
+      "B": 0.002,
+      "fan": 0.00012
+    },
+    "states": [
+      "psb",
+      "pra",
+      "prb",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "slip"
+    ],
+    "stop": 2.4,
+    "step": 0.0001,
+    "assumptions": "An open auxiliary winding imposes zero alpha stator current. From exact rest the ideal symmetric machine has zero starting torque. Change the speed integrator initial condition to explore operation after a mechanical push."
+  },
+  {
+    "id": "dc_pm",
+    "title": "Permanent-magnet DC motor",
+    "family": "machines",
+    "model": "models/machines/em_dc_pm.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Kt": 0.42
+    },
+    "states": [
+      "ia",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "dc_separate",
+    "title": "Separately excited DC motor",
+    "family": "machines",
+    "model": "models/machines/em_dc_separate.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Rf": 48,
+      "Lf": 2.5,
+      "Kf": 0.42,
+      "Vfield": 40
+    },
+    "states": [
+      "ia",
+      "speed",
+      "field"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "dc_shunt",
+    "title": "Shunt-wound DC motor",
+    "family": "machines",
+    "model": "models/machines/em_dc_shunt.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Rf": 48,
+      "Lf": 2.5,
+      "Kf": 0.42
+    },
+    "states": [
+      "ia",
+      "speed",
+      "field"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "dc_series",
+    "title": "Series-wound DC motor",
+    "family": "machines",
+    "model": "models/machines/em_dc_series.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Kseries": 0.035,
+      "Rseries": 0.32,
+      "Lseries": 0.012
+    },
+    "states": [
+      "ia",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "dc_compound",
+    "title": "Cumulative compound DC motor",
+    "family": "machines",
+    "model": "models/machines/em_dc_compound.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Rf": 48,
+      "Lf": 2.5,
+      "Kf": 0.42,
+      "Kseries": 0.035,
+      "Rseries": 0.32,
+      "Lseries": 0.012
+    },
+    "states": [
+      "ia",
+      "speed",
+      "field"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "universal_motor",
+    "title": "AC universal motor",
+    "family": "machines",
+    "model": "models/machines/em_universal_motor.mdl",
+    "parameters": {
+      "V": 48,
+      "Ra": 1.6,
+      "La": 0.028,
+      "J": 0.012,
+      "B": 0.004,
+      "fan": 8e-05,
+      "Kseries": 0.035,
+      "Rseries": 0.32,
+      "Lseries": 0.012,
+      "Hz": 50
+    },
+    "states": [
+      "ia",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "emf"
+    ],
+    "stop": 0.8,
+    "step": 0.0002,
+    "assumptions": "Armature KVL and shaft dynamics with a quadratic load. Field flux is linear; brush drops, saturation and iron losses are omitted."
+  },
+  {
+    "id": "pmsm_surface",
+    "title": "Surface permanent-magnet synchronous motor",
+    "family": "machines",
+    "model": "models/machines/em_pmsm_surface.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.032,
+      "Lq": 0.032,
+      "J": 0.025,
+      "B": 0.003,
+      "PmFlux": 0.17,
+      "Vd": 0,
+      "Vq": 24,
+      "load": 0.5
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Ideal rotor-angle-oriented voltage supply in dq; a shaft load steps at 0.2 s. This experiment assumes rotor position is available."
+  },
+  {
+    "id": "pmsm_interior",
+    "title": "Interior permanent-magnet synchronous motor",
+    "family": "machines",
+    "model": "models/machines/em_pmsm_interior.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.018,
+      "Lq": 0.036,
+      "J": 0.025,
+      "B": 0.003,
+      "PmFlux": 0.17,
+      "Vd": 0,
+      "Vq": 24,
+      "load": 0.5
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Ideal rotor-angle-oriented voltage supply in dq; a shaft load steps at 0.2 s. This experiment assumes rotor position is available."
+  },
+  {
+    "id": "syn_reluctance",
+    "title": "Synchronous reluctance motor",
+    "family": "machines",
+    "model": "models/machines/em_syn_reluctance.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.055,
+      "Lq": 0.012,
+      "J": 0.025,
+      "B": 0.003,
+      "PmFlux": 0,
+      "Vd": 6,
+      "Vq": 24,
+      "load": 0.5
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Ideal rotor-angle-oriented voltage supply in dq; a shaft load steps at 0.2 s. This experiment assumes rotor position is available."
+  },
+  {
+    "id": "sync_wound_motor",
+    "title": "Wound-field synchronous motor",
+    "family": "machines",
+    "model": "models/machines/em_sync_wound_motor.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.032,
+      "Lq": 0.032,
+      "J": 0.025,
+      "B": 0.003,
+      "Rf": 4,
+      "Lf": 0.6,
+      "Vf": 8,
+      "Mf": 0.09,
+      "Vd": 0,
+      "Vq": 24,
+      "load": 0.5
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed",
+      "field"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Ideal rotor-angle-oriented voltage supply in dq; a shaft load steps at 0.2 s. This experiment assumes rotor position is available."
+  },
+  {
+    "id": "sync_generator",
+    "title": "Wound-field synchronous generator",
+    "family": "machines",
+    "model": "models/machines/em_sync_generator.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.032,
+      "Lq": 0.032,
+      "J": 0.025,
+      "B": 0.003,
+      "Rf": 4,
+      "Lf": 0.6,
+      "Vf": 8,
+      "Mf": 0.09,
+      "Rload": 8,
+      "governor": 1.5,
+      "reference": 157.08
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed",
+      "field"
+    ],
+    "initial": [
+      0,
+      0,
+      157.08,
+      2
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq",
+      "power_out"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Islanded three-phase generator feeding a balanced resistive load. A proportional prime-mover governor holds speed with droop; exported electrical power is positive."
+  },
+  {
+    "id": "pm_generator",
+    "title": "Permanent-magnet synchronous generator",
+    "family": "machines",
+    "model": "models/machines/em_pm_generator.mdl",
+    "parameters": {
+      "pp": 2,
+      "R": 0.7,
+      "Ld": 0.032,
+      "Lq": 0.032,
+      "J": 0.025,
+      "B": 0.003,
+      "PmFlux": 0.17,
+      "Rload": 8,
+      "governor": 1.5,
+      "reference": 157.08
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      157.08
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "idq",
+      "iqq",
+      "power_out"
+    ],
+    "stop": 0.8,
+    "step": 0.0001,
+    "assumptions": "Islanded three-phase generator feeding a balanced resistive load. A proportional prime-mover governor holds speed with droop; exported electrical power is positive."
+  },
+  {
+    "id": "bldc_six_step",
+    "title": "Brushless DC motor with six-step inverter",
+    "family": "machines",
+    "model": "models/machines/em_bldc_six_step.mdl",
+    "parameters": {
+      "Vdc": 24,
+      "R": 0.9,
+      "L": 0.004,
+      "Ke": 0.065,
+      "pp": 4,
+      "J": 0.003,
+      "B": 0.001
+    },
+    "states": [
+      "ia",
+      "ib",
+      "angle",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.3,
+    "step": 2.5e-05,
+    "assumptions": "Star-connected phases with trapezoidal back EMF and ideal 180-degree six-step pole voltages."
+  },
+  {
+    "id": "stepper_two_phase",
+    "title": "Two-phase PM stepper motor",
+    "family": "machines",
+    "model": "models/machines/em_stepper_two_phase.mdl",
+    "parameters": {
+      "R": 3,
+      "L": 0.012,
+      "V": 4,
+      "K": 0.1,
+      "teeth": 50,
+      "J": 0.00015,
+      "B": 0.004,
+      "Hz": 3
+    },
+    "states": [
+      "ia",
+      "ib",
+      "angle",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "position_deg",
+      "rpm",
+      "torque",
+      "ia",
+      "ib"
+    ],
+    "stop": 0.6,
+    "step": 0.0001,
+    "assumptions": "Two sinusoidally excited phases with 50 electrical cycles per mechanical turn. Observe tracking error during the microstepping voltage sequence."
+  },
+  {
+    "id": "switched_reluctance",
+    "title": "Three-phase 6/4 switched reluctance motor",
+    "family": "machines",
+    "model": "models/machines/em_switched_reluctance.mdl",
+    "parameters": {
+      "R": 2,
+      "V": 12,
+      "L0": 0.025,
+      "Lamp": 0.012,
+      "Nr": 4,
+      "J": 0.005,
+      "B": 0.003
+    },
+    "states": [
+      "ia",
+      "ib",
+      "ic",
+      "angle",
+      "speed"
+    ],
+    "initial": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "outputs": [
+      "rpm",
+      "torque",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.5,
+    "step": 0.0001,
+    "assumptions": "Position-dependent phase inductance and co-energy torque. Ideal voltage excitation in rising-inductance intervals, with zero-voltage freewheel after turn-off."
+  },
+  {
+    "id": "buck",
+    "title": "Buck converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_buck.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      0.8000000000000002,
+      9.600000000000001
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "boost",
+    "title": "Boost converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_boost.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      5.555555555555556,
+      40.0
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "buck_boost",
+    "title": "Inverting buck-boost converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_buck_boost.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      2.2222222222222223,
+      16.0
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "cuk",
+    "title": "Cuk converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_cuk.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "L2": 0.003,
+      "Cx": 0.00033
+    },
+    "states": [
+      "iL",
+      "i2",
+      "vx",
+      "vo"
+    ],
+    "initial": [
+      0.888888888888889,
+      1.3333333333333333,
+      40.0,
+      16.0
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "sepic",
+    "title": "SEPIC converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_sepic.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "L2": 0.003,
+      "Cx": 0.00033
+    },
+    "states": [
+      "iL",
+      "i2",
+      "vx",
+      "vo"
+    ],
+    "initial": [
+      0.888888888888889,
+      1.3333333333333333,
+      24,
+      16.0
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "zeta",
+    "title": "Zeta converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_zeta.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "L2": 0.003,
+      "Cx": 0.00033
+    },
+    "states": [
+      "iL",
+      "i2",
+      "vx",
+      "vo"
+    ],
+    "initial": [
+      0.888888888888889,
+      1.3333333333333333,
+      16.0,
+      16.0
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load."
+  },
+  {
+    "id": "flyback",
+    "title": "Isolated flyback converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_flyback.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "turns": 0.8
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      1.4222222222222227,
+      12.800000000000002
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load. Turns ratio is secondary/primary and L is the primary magnetizing inductance."
+  },
+  {
+    "id": "forward",
+    "title": "Isolated forward converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_forward.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "turns": 0.7
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      0.56,
+      6.720000000000001
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Ideal lossless, continuous-conduction, duty-averaged power stage with a resistive load. Ideal reset winding and transformer; the default duty stays below 0.5."
+  },
+  {
+    "id": "buck_pwm",
+    "title": "Synchronous PWM buck converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_buck_pwm.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.05,
+      "change": 0.02,
+      "R": 12,
+      "L": 0.002,
+      "C": 0.00047,
+      "fsw": 5000
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      0.8000000000000002,
+      9.600000000000001
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 1e-06,
+    "assumptions": "Ideal synchronous complementary PWM switches and LC filter. The triangular current ripple is resolved."
+  },
+  {
+    "id": "bidirectional",
+    "title": "Bidirectional synchronous half-bridge converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_bidirectional.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D0": 0.4,
+      "delta": 0.25,
+      "change": 0.02,
+      "L": 0.002,
+      "C": 0.00047,
+      "Vbus": 12,
+      "Rbus": 0.6
+    },
+    "states": [
+      "iL",
+      "vo"
+    ],
+    "initial": [
+      -3.999999999999998,
+      9.600000000000001
+    ],
+    "outputs": [
+      "vout",
+      "iL",
+      "load_current",
+      "gate"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "A stiff low-side battery behind a series resistance replaces the passive load. The duty step reverses inductor current from discharge to charge."
+  },
+  {
+    "id": "dual_active_bridge",
+    "title": "Dual-active-bridge isolated converter",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_dual_active_bridge.mdl",
+    "parameters": {
+      "V1": 48,
+      "Vref": 24,
+      "turns": 2,
+      "fsw": 20000,
+      "Llk": 0.00012,
+      "C": 0.001,
+      "R": 0.6,
+      "phi": 0.32
+    },
+    "states": [
+      "vo"
+    ],
+    "initial": [
+      24
+    ],
+    "outputs": [
+      "vo",
+      "transfer",
+      "power",
+      "phase"
+    ],
+    "stop": 0.06,
+    "step": 2e-05,
+    "assumptions": "Single-phase-shift averaged bridge power law. The secondary DC link is connected to a Thevenin battery; positive transfer current charges the DC link. turns=Nprimary/Nsecondary."
+  },
+  {
+    "id": "boost_interleaved",
+    "title": "Two-phase interleaved synchronous boost",
+    "family": "dc_dc",
+    "model": "models/dc_dc/em_boost_interleaved.mdl",
+    "parameters": {
+      "Vin": 24,
+      "D": 0.4,
+      "fsw": 5000,
+      "L": 0.002,
+      "C": 0.00047,
+      "R": 12
+    },
+    "states": [
+      "ia",
+      "ib",
+      "vo"
+    ],
+    "initial": [
+      2.777777777777778,
+      2.777777777777778,
+      40
+    ],
+    "outputs": [
+      "vo",
+      "input_current",
+      "ia",
+      "ib"
+    ],
+    "stop": 0.008,
+    "step": 1e-06,
+    "assumptions": "Two ideal synchronous switching legs are offset by half a switching period. Compare the summed input-current ripple against either branch."
+  },
+  {
+    "id": "series_resonant",
+    "title": "Full-bridge series resonant inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_series_resonant.mdl",
+    "parameters": {
+      "Vdc": 48,
+      "fsw": 1000,
+      "R": 6,
+      "L": 0.004,
+      "C": 6.3e-06
+    },
+    "states": [
+      "current",
+      "vcap"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "vbridge",
+      "load_voltage",
+      "current",
+      "vcap"
+    ],
+    "stop": 0.014,
+    "step": 1e-06,
+    "assumptions": "A bipolar bridge drives a series RLC tank near its natural frequency. Observe capacitor voltage magnification and the filtered load current."
+  },
+  {
+    "id": "pwm_rectifier_dq",
+    "title": "Three-phase active PWM rectifier in dq",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_pwm_rectifier_dq.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "L": 0.005,
+      "R": 0.25,
+      "C": 0.001,
+      "Vref": 250,
+      "Rload": 120,
+      "Kv": 0.12,
+      "Ki": 4
+    },
+    "states": [
+      "idq",
+      "iqq",
+      "vbus"
+    ],
+    "initial": [
+      0,
+      0,
+      240
+    ],
+    "outputs": [
+      "vbus",
+      "idq",
+      "iqq",
+      "ac_power"
+    ],
+    "stop": 0.15,
+    "step": 2e-05,
+    "assumptions": "Averaged lossless bridge, grid-voltage-aligned frame and decoupled current control. The DC bus is precharged; use operating points within the modulation range."
+  },
+  {
+    "id": "diode_half",
+    "title": "Single-phase half-wave diode rectifier",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_diode_half.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal devices with a resistive load; no filter capacitor or source impedance."
+  },
+  {
+    "id": "diode_bridge",
+    "title": "Single-phase diode bridge",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_diode_bridge.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal devices with a resistive load; no filter capacitor or source impedance."
+  },
+  {
+    "id": "diode_three",
+    "title": "Three-phase six-pulse diode bridge",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_diode_three.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal devices with a resistive load; no filter capacitor or source impedance."
+  },
+  {
+    "id": "thyristor_single",
+    "title": "Single-phase full SCR bridge",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_thyristor_single.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12,
+      "alpha": 0.5235987755982988,
+      "L": 0.2
+    },
+    "states": [
+      "current"
+    ],
+    "initial": [
+      5
+    ],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal continuous-current RL bridge with a fixed firing delay and instantaneous commutation."
+  },
+  {
+    "id": "thyristor_three",
+    "title": "Three-phase six-pulse full SCR bridge",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_thyristor_three.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12,
+      "alpha": 0.5235987755982988,
+      "L": 0.2
+    },
+    "states": [
+      "current"
+    ],
+    "initial": [
+      5
+    ],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal continuous-current RL bridge with a fixed firing delay and instantaneous commutation."
+  },
+  {
+    "id": "semi_bridge",
+    "title": "Single-phase semi-controlled bridge",
+    "family": "ac_dc",
+    "model": "models/ac_dc/em_semi_bridge.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 12,
+      "alpha": 0.5235987755982988
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vout",
+      "current"
+    ],
+    "stop": 0.08,
+    "step": 2e-05,
+    "assumptions": "Ideal devices with a resistive load; no filter capacitor or source impedance."
+  },
+  {
+    "id": "vsi_half",
+    "title": "Single-phase PWM half-bridge inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_vsi_half.mdl",
+    "parameters": {
+      "Vdc": 100,
+      "Hz": 50,
+      "fsw": 2000,
+      "m": 0.8,
+      "R": 8,
+      "L": 0.012
+    },
+    "states": [
+      "ia"
+    ],
+    "initial": [
+      0
+    ],
+    "outputs": [
+      "vout",
+      "ia"
+    ],
+    "stop": 0.06,
+    "step": 2.5e-06,
+    "assumptions": "Ideal switching-function bridge feeding an RL load. No dead time or switching loss."
+  },
+  {
+    "id": "vsi_full",
+    "title": "Single-phase unipolar H-bridge inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_vsi_full.mdl",
+    "parameters": {
+      "Vdc": 100,
+      "Hz": 50,
+      "fsw": 2000,
+      "m": 0.8,
+      "R": 8,
+      "L": 0.012
+    },
+    "states": [
+      "ia"
+    ],
+    "initial": [
+      0
+    ],
+    "outputs": [
+      "vout",
+      "ia"
+    ],
+    "stop": 0.06,
+    "step": 2.5e-06,
+    "assumptions": "Ideal switching-function bridge feeding an RL load. No dead time or switching loss."
+  },
+  {
+    "id": "vsi_three",
+    "title": "Three-phase sinusoidal PWM inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_vsi_three.mdl",
+    "parameters": {
+      "Vdc": 100,
+      "Hz": 50,
+      "fsw": 2000,
+      "m": 0.8,
+      "R": 8,
+      "L": 0.012
+    },
+    "states": [
+      "ia",
+      "ib"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "vab",
+      "vout",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.06,
+    "step": 2.5e-06,
+    "assumptions": "Ideal switching-function bridge feeding an RL load. No dead time or switching loss."
+  },
+  {
+    "id": "vsi_six",
+    "title": "Three-phase six-step inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_vsi_six.mdl",
+    "parameters": {
+      "Vdc": 100,
+      "Hz": 50,
+      "fsw": 2000,
+      "m": 0.8,
+      "R": 8,
+      "L": 0.012
+    },
+    "states": [
+      "ia",
+      "ib"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "vab",
+      "vout",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.06,
+    "step": 2.5e-06,
+    "assumptions": "Ideal switching-function bridge feeding an RL load. No dead time or switching loss."
+  },
+  {
+    "id": "vsi_npc",
+    "title": "Three-level neutral-point-clamped PWM inverter",
+    "family": "dc_ac",
+    "model": "models/dc_ac/em_vsi_npc.mdl",
+    "parameters": {
+      "Vdc": 100,
+      "Hz": 50,
+      "fsw": 2000,
+      "m": 0.8,
+      "R": 8,
+      "L": 0.012
+    },
+    "states": [
+      "ia",
+      "ib"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "vab",
+      "vout",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.06,
+    "step": 2.5e-06,
+    "assumptions": "Ideal switching-function bridge feeding an RL load. No dead time or switching loss. Level-shifted carriers produce three pole levels with an ideally balanced split DC link."
+  },
+  {
+    "id": "ac_regulator",
+    "title": "Single-phase AC voltage controller",
+    "family": "ac_ac",
+    "model": "models/ac_ac/em_ac_regulator.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 10,
+      "alpha": 1.0471975511965976
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vin",
+      "vout",
+      "current"
+    ],
+    "stop": 0.1,
+    "step": 2e-05,
+    "assumptions": "Antiparallel ideal SCRs with firing-angle control and a resistive load."
+  },
+  {
+    "id": "ac_chopper",
+    "title": "PWM AC buck chopper",
+    "family": "ac_ac",
+    "model": "models/ac_ac/em_ac_chopper.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 10,
+      "fsw": 2000,
+      "duty": 0.65
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vin",
+      "vout",
+      "current"
+    ],
+    "stop": 0.1,
+    "step": 2.5e-06,
+    "assumptions": "Ideal bidirectional AC switch, fixed duty PWM and a resistive load."
+  },
+  {
+    "id": "cycloconverter",
+    "title": "Single-phase step-down cycloconverter",
+    "family": "ac_ac",
+    "model": "models/ac_ac/em_cycloconverter.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 10,
+      "division": 5
+    },
+    "states": [],
+    "initial": [],
+    "outputs": [
+      "vin",
+      "vout",
+      "current"
+    ],
+    "stop": 0.1,
+    "step": 2e-05,
+    "assumptions": "Two ideal bridge groups select positive or negative input half-waves at a 5:1 frequency reduction, with a resistive load."
+  },
+  {
+    "id": "matrix_converter",
+    "title": "Three-to-three direct matrix converter",
+    "family": "ac_ac",
+    "model": "models/ac_ac/em_matrix_converter.mdl",
+    "parameters": {
+      "Vpk": 100,
+      "Hz": 50,
+      "R": 10,
+      "m": 0.45,
+      "Fout": 30,
+      "L": 0.02
+    },
+    "states": [
+      "ia",
+      "ib"
+    ],
+    "initial": [
+      0,
+      0
+    ],
+    "outputs": [
+      "vab",
+      "ia",
+      "ib",
+      "ic"
+    ],
+    "stop": 0.1,
+    "step": 2e-05,
+    "assumptions": "Ideal averaged direct duty-matrix modulation with a balanced three-phase RL load. Set 0 <= m <= 0.5 for nonnegative connection duties."
+  }
+]

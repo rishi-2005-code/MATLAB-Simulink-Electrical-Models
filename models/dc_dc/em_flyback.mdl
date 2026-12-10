@@ -1,0 +1,651 @@
+Model {
+  Name "em_flyback"
+  Version 3.00
+  Solver "ode4"
+  FixedStep "2e-05"
+  StopTime "0.06"
+  SaveTime on
+  TimeSaveName "tout"
+  SaveOutput on
+  OutputSaveName "yout"
+  SaveFormat "Matrix"
+  LimitMaxRows off
+  System {
+    Name "em_flyback"
+    Location [30, 70, 1420, 830]
+    Block {
+      BlockType Clock
+      Name "Simulation time"
+      Position [30, 40, 130, 64]
+    }
+    Block {
+      BlockType Goto
+      Name "Write t"
+      Position [160, 40, 260, 64]
+      GotoTag "t"
+    }
+    Block {
+      BlockType Constant
+      Name "Vin"
+      Position [30, 92, 130, 116]
+      Value "24"
+    }
+    Block {
+      BlockType Goto
+      Name "Write Vin"
+      Position [160, 92, 260, 116]
+      GotoTag "Vin"
+    }
+    Block {
+      BlockType Constant
+      Name "D0"
+      Position [30, 144, 130, 168]
+      Value "0.4"
+    }
+    Block {
+      BlockType Goto
+      Name "Write D0"
+      Position [160, 144, 260, 168]
+      GotoTag "D0"
+    }
+    Block {
+      BlockType Constant
+      Name "delta"
+      Position [30, 196, 130, 220]
+      Value "0.05"
+    }
+    Block {
+      BlockType Goto
+      Name "Write delta"
+      Position [160, 196, 260, 220]
+      GotoTag "delta"
+    }
+    Block {
+      BlockType Constant
+      Name "change"
+      Position [30, 248, 130, 272]
+      Value "0.02"
+    }
+    Block {
+      BlockType Goto
+      Name "Write change"
+      Position [160, 248, 260, 272]
+      GotoTag "change"
+    }
+    Block {
+      BlockType Constant
+      Name "R"
+      Position [30, 300, 130, 324]
+      Value "12"
+    }
+    Block {
+      BlockType Goto
+      Name "Write R"
+      Position [160, 300, 260, 324]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Constant
+      Name "L"
+      Position [30, 352, 130, 376]
+      Value "0.002"
+    }
+    Block {
+      BlockType Goto
+      Name "Write L"
+      Position [160, 352, 260, 376]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Constant
+      Name "C"
+      Position [30, 404, 130, 428]
+      Value "0.00047"
+    }
+    Block {
+      BlockType Goto
+      Name "Write C"
+      Position [160, 404, 260, 428]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Constant
+      Name "turns"
+      Position [30, 456, 130, 480]
+      Value "0.8"
+    }
+    Block {
+      BlockType Goto
+      Name "Write turns"
+      Position [160, 456, 260, 480]
+      GotoTag "turns"
+    }
+    Block {
+      BlockType From
+      Name "Calc duty read D0"
+      Position [310, 40, 410, 64]
+      GotoTag "D0"
+    }
+    Block {
+      BlockType From
+      Name "Calc duty read delta"
+      Position [310, 70, 410, 94]
+      GotoTag "delta"
+    }
+    Block {
+      BlockType From
+      Name "Calc duty read t"
+      Position [310, 100, 410, 124]
+      GotoTag "t"
+    }
+    Block {
+      BlockType From
+      Name "Calc duty read change"
+      Position [310, 130, 410, 154]
+      GotoTag "change"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc duty inputs"
+      Position [440, 40, 445, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc duty"
+      Position [471, 88, 585, 112]
+      Expr "u(1)+u(2)*(u(3)>=u(4))"
+    }
+    Block {
+      BlockType Goto
+      Name "Write duty"
+      Position [620, 88, 720, 112]
+      GotoTag "duty"
+    }
+    Block {
+      BlockType From
+      Name "Calc gate read duty"
+      Position [310, 186, 410, 210]
+      GotoTag "duty"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc gate"
+      Position [471, 189, 585, 213]
+      Expr "u(1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write gate"
+      Position [620, 189, 720, 213]
+      GotoTag "gate"
+    }
+    Block {
+      BlockType From
+      Name "Calc load_current read vo"
+      Position [310, 242, 410, 266]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Calc load_current read R"
+      Position [310, 272, 410, 296]
+      GotoTag "R"
+    }
+    Block {
+      BlockType Mux
+      Name "Calc load_current inputs"
+      Position [440, 242, 445, 296]
+      Inputs "2"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc load_current"
+      Position [471, 260, 585, 284]
+      Expr "u(1)/u(2)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write load_current"
+      Position [620, 260, 720, 284]
+      GotoTag "load_current"
+    }
+    Block {
+      BlockType From
+      Name "Calc vout read vo"
+      Position [310, 328, 410, 352]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType Fcn
+      Name "Calc vout"
+      Position [471, 331, 585, 355]
+      Expr "u(1)"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vout"
+      Position [620, 331, 720, 355]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Rate iL read gate"
+      Position [775, 40, 875, 64]
+      GotoTag "gate"
+    }
+    Block {
+      BlockType From
+      Name "Rate iL read Vin"
+      Position [775, 70, 875, 94]
+      GotoTag "Vin"
+    }
+    Block {
+      BlockType From
+      Name "Rate iL read vo"
+      Position [775, 100, 875, 124]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Rate iL read turns"
+      Position [775, 130, 875, 154]
+      GotoTag "turns"
+    }
+    Block {
+      BlockType From
+      Name "Rate iL read L"
+      Position [775, 160, 875, 184]
+      GotoTag "L"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate iL inputs"
+      Position [905, 40, 910, 184]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate iL"
+      Position [936, 103, 1050, 127]
+      Expr "(u(1)*u(2)-(1-u(1))*u(3)/u(4))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate iL"
+      Position [1065, 103, 1130, 131]
+      InitialCondition "1.4222222222222227"
+    }
+    Block {
+      BlockType Goto
+      Name "Write iL"
+      Position [1160, 103, 1260, 127]
+      GotoTag "iL"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read gate"
+      Position [775, 216, 875, 240]
+      GotoTag "gate"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read iL"
+      Position [775, 246, 875, 270]
+      GotoTag "iL"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read turns"
+      Position [775, 276, 875, 300]
+      GotoTag "turns"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read load_current"
+      Position [775, 306, 875, 330]
+      GotoTag "load_current"
+    }
+    Block {
+      BlockType From
+      Name "Rate vo read C"
+      Position [775, 336, 875, 360]
+      GotoTag "C"
+    }
+    Block {
+      BlockType Mux
+      Name "Rate vo inputs"
+      Position [905, 216, 910, 360]
+      Inputs "5"
+    }
+    Block {
+      BlockType Fcn
+      Name "Rate vo"
+      Position [936, 279, 1050, 303]
+      Expr "((1-u(1))*u(2)/u(3)-u(4))/u(5)"
+    }
+    Block {
+      BlockType Integrator
+      Name "Integrate vo"
+      Position [1065, 279, 1130, 307]
+      InitialCondition "12.800000000000002"
+    }
+    Block {
+      BlockType Goto
+      Name "Write vo"
+      Position [1160, 279, 1260, 303]
+      GotoTag "vo"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read vout"
+      Position [1340, 40, 1440, 64]
+      GotoTag "vout"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read iL"
+      Position [1340, 70, 1440, 94]
+      GotoTag "iL"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read load_current"
+      Position [1340, 100, 1440, 124]
+      GotoTag "load_current"
+    }
+    Block {
+      BlockType From
+      Name "Measurements read gate"
+      Position [1340, 130, 1440, 154]
+      GotoTag "gate"
+    }
+    Block {
+      BlockType Mux
+      Name "Measurements inputs"
+      Position [1470, 40, 1475, 154]
+      Inputs "4"
+    }
+    Block {
+      BlockType Scope
+      Name "Waveforms"
+      Position [1510, 36, 1575, 72]
+    }
+    Block {
+      BlockType Outport
+      Name "Measurements"
+      Position [1510, 122, 1585, 144]
+      Port "1"
+    }
+    Line {
+      SrcBlock "Simulation time"
+      SrcPort 1
+      DstBlock "Write t"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Vin"
+      SrcPort 1
+      DstBlock "Write Vin"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "D0"
+      SrcPort 1
+      DstBlock "Write D0"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "delta"
+      SrcPort 1
+      DstBlock "Write delta"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "change"
+      SrcPort 1
+      DstBlock "Write change"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "R"
+      SrcPort 1
+      DstBlock "Write R"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "L"
+      SrcPort 1
+      DstBlock "Write L"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "C"
+      SrcPort 1
+      DstBlock "Write C"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "turns"
+      SrcPort 1
+      DstBlock "Write turns"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc duty read D0"
+      SrcPort 1
+      DstBlock "Calc duty inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc duty read delta"
+      SrcPort 1
+      DstBlock "Calc duty inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc duty read t"
+      SrcPort 1
+      DstBlock "Calc duty inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Calc duty read change"
+      SrcPort 1
+      DstBlock "Calc duty inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Calc duty inputs"
+      SrcPort 1
+      DstBlock "Calc duty"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc duty"
+      SrcPort 1
+      DstBlock "Write duty"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc gate read duty"
+      SrcPort 1
+      DstBlock "Calc gate"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc gate"
+      SrcPort 1
+      DstBlock "Write gate"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc load_current read vo"
+      SrcPort 1
+      DstBlock "Calc load_current inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc load_current read R"
+      SrcPort 1
+      DstBlock "Calc load_current inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Calc load_current inputs"
+      SrcPort 1
+      DstBlock "Calc load_current"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc load_current"
+      SrcPort 1
+      DstBlock "Write load_current"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout read vo"
+      SrcPort 1
+      DstBlock "Calc vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Calc vout"
+      SrcPort 1
+      DstBlock "Write vout"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iL read gate"
+      SrcPort 1
+      DstBlock "Rate iL inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iL read Vin"
+      SrcPort 1
+      DstBlock "Rate iL inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate iL read vo"
+      SrcPort 1
+      DstBlock "Rate iL inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate iL read turns"
+      SrcPort 1
+      DstBlock "Rate iL inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate iL read L"
+      SrcPort 1
+      DstBlock "Rate iL inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate iL inputs"
+      SrcPort 1
+      DstBlock "Rate iL"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate iL"
+      SrcPort 1
+      DstBlock "Integrate iL"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate iL"
+      SrcPort 1
+      DstBlock "Write iL"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo read gate"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo read iL"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Rate vo read turns"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Rate vo read load_current"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Rate vo read C"
+      SrcPort 1
+      DstBlock "Rate vo inputs"
+      DstPort 5
+    }
+    Line {
+      SrcBlock "Rate vo inputs"
+      SrcPort 1
+      DstBlock "Rate vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Rate vo"
+      SrcPort 1
+      DstBlock "Integrate vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Integrate vo"
+      SrcPort 1
+      DstBlock "Write vo"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read vout"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 1
+    }
+    Line {
+      SrcBlock "Measurements read iL"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 2
+    }
+    Line {
+      SrcBlock "Measurements read load_current"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 3
+    }
+    Line {
+      SrcBlock "Measurements read gate"
+      SrcPort 1
+      DstBlock "Measurements inputs"
+      DstPort 4
+    }
+    Line {
+      SrcBlock "Measurements inputs"
+      SrcPort 1
+      Branch {
+        DstBlock "Waveforms"
+        DstPort 1
+      }
+      Branch {
+        DstBlock "Measurements"
+        DstPort 1
+      }
+    }
+  }
+}
