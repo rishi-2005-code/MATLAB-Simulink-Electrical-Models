@@ -45,6 +45,25 @@ legend('Duty step to 0.45','Duty step to 0.50')
 
 In each diagram, edit the named **Constant** blocks to change parameters and the **Integrator** blocks to change initial conditions. The ordinary MATLAB functions live under `matlab/` and take time, state and parameter arguments. Source equations and default operating points are also grouped by physical family in `tools/machines.py` and `tools/converters.py`. Run `python tools/build.py` to regenerate the distributed diagrams, MATLAB functions and catalog after editing those definitions. Parameter overrides in the MATLAB runner retain the published initial states and timestep. Recalculate those for a new steady operating point or a substantially faster circuit.
 
+## Save a reproducible lab experiment
+
+To share a numerical experiment without requiring another reader to reproduce your exact MATLAB session, save the sampled trajectories and the configuration together. For example, compare the default buck converter against a duty-step override:
+
+```matlab
+id = 'buck';
+cfg = model_catalog(id);
+overrides = struct('delta', 0.10);
+baseline = simulate_model(id);
+modified = simulate_model(id, overrides);
+assert(isequal(baseline.time_s, modified.time_s));
+writetable(baseline, 'buck_baseline.csv');
+writetable(modified, 'buck_modified.csv');
+matlab_version = version;
+save('buck_experiment.mat', 'id', 'cfg', 'overrides', 'matlab_version');
+```
+
+Record the Git commit (`git rev-parse HEAD`), whether MATLAB or Simulink produced the results, and the units and time window used for each reported measurement. Compare signed voltages rather than magnitudes when assessing inverting stages. A finite simulated waveform is not proof that a converter stays within its assumed operating mode or hardware ratings; check these separately before interpreting the results.
+
 ## Formats and validation
 
 Open the [native SLX models](slx) directly in Simulink, or use the [model catalog](CATALOG.md) to choose a specific experiment. Both SLX and text-format MDL diagrams are checked in. Each diagram uses Constant, Clock, Fcn, Mux, Goto/From, Integrator and output blocks as applicable. The block names identify the intermediate quantities and equations. To write `.slx` versions into a new directory with MATLAB and Simulink installed, run:
