@@ -2,6 +2,10 @@ function validate_simulink
 % Compile and simulate every delivered diagram, including the exported SLX copies.
 root = fileparts(fileparts(mfilename('fullpath')));
 addpath(root);
+% Run the MATLAB unit tests as part of the existing CI entry point.
+unitResults = runtests(fullfile(root,'tests'));
+assert(~isempty(unitResults),'No MATLAB regression tests discovered.');
+assertSuccess(unitResults);
 output = fullfile(root,'slx_export');
 paths = export_slx(output);
 catalog = model_catalog();
