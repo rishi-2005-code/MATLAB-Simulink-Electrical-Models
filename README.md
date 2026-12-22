@@ -73,3 +73,20 @@ python -m unittest discover -s tests -v
 - [MathWorks — Save models in MDL and SLX formats](https://www.mathworks.com/help/simulink/ug/save-models.html)
 - [MathWorks — Simulink Fcn expression block](https://www.mathworks.com/help/simulink/slref/fcn.html)
 - [MIT OpenCourseWare — Power Electronics](https://ocw.mit.edu/courses/6-622-power-electronics-spring-2023/)
+
+## Analyze a simulation trace
+
+The signal helpers accept increasing timestamps and reject nonfinite samples. They use trapezoidal integration rather than assuming constant sample spacing.
+
+```matlab
+a = simulate_model('buck');
+[t,v] = signal_window(a.time_s,a.vout,a.time_s(end)/2,a.time_s(end));
+mean_v = signal_average(t,v);
+rms_v = signal_rms(t,v);
+ripple_v = signal_ripple(t,v,t(1));
+% For paired voltage/current traces, integrate their signed product:
+% energy_j = signal_energy(time_s,voltage_V .* current_A);
+results = runtests('tests','IncludeSubfolders',true);
+```
+
+Choose a steady-state interval appropriate to the model. Ripple is the peak-to-peak value on the sampled grid; coarse steps may underestimate switching ripple.
