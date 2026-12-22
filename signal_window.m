@@ -13,4 +13,7 @@ if start_s<t(1) || stop_s>t(end) || start_s>=stop_s
 end
 tw=[start_s; t(t>start_s & t<stop_s); stop_s];
 yw=interp1(t,y,tw,'linear');
+if any(~isfinite(yw))
+    error('models:NonfiniteTrajectory','Interpolation produced a nonfinite value. Check signal scale.');
+end
 end
